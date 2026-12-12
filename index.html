@@ -314,7 +314,7 @@
   .lkb svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
   .lkb .sh{transform-origin:8px 11px;transform:rotate(-32deg);transition:transform .38s cubic-bezier(.3,1.4,.5,1)}
   .lkb.closed .sh{transform:rotate(0deg)}
-  body.ro #sheetBody button[data-a]:not([data-a=close]):not([data-a=gotobox]):not([data-a=fview]):not([data-a=hall]):not([data-a=slot]):not([data-a=arminfo]):not([data-a=twsel]){display:none!important}
+  body.ro #sheetBody button[data-a]:not([data-a=close]):not([data-a=gotobox]):not([data-a=fview]):not([data-a=hall]):not([data-a=slot]):not([data-a=arminfo]):not([data-a=twsel]):not([data-a=apx]):not([data-a=apall]){display:none!important}
   body.ro #sheetBody .slot,body.ro #sheetBody input,body.ro #sheetBody select,body.ro #sheetBody textarea,body.ro #sheetBody .tg,body.ro #sheetBody .pb,body.ro #sheetBody label{pointer-events:none}
   body.ro #btnCabEd,body.ro #btnRp,body.ro #btnImport,body.ro #btnKml,body.ro .adv,body.ro [data-per=rur],body.ro [data-per=cid],body.ro [data-city=__manage]{display:none!important}
   /* Armário: torres, AP e PON */
@@ -368,6 +368,68 @@
   html.dark #sheetBody .apt input.ti[data-a]{background:transparent!important;color:#f5f5f5!important;border-color:transparent!important}
   html.dark .apt input.pf{background:#000!important;color:#f5f5f5!important;border-color:#2e2e32!important}
   html.dark .apt.add{background:transparent;border-color:#38bdf8;color:#38bdf8}
+
+  /* Armário v3.72: cartões de AP com porta, IP e clientes */
+  .twc small{display:block;font-size:9px;letter-spacing:1.5px;color:#2563eb;font-weight:800;line-height:1.2}
+  .twcard{margin-top:8px;border:1.5px solid #e2e8f0;border-radius:13px;padding:10px 11px;background:#fff}
+  .twcard .t1{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .twcard .t1 b{font-size:16px;color:#0f172a}
+  .twcard .lb{font-size:11px;color:#64748b;margin-top:5px}
+  .twcard .ipl{font-size:18px;font-weight:800;color:#0f172a;letter-spacing:.3px}.twcard .ipl em{font-style:normal;color:#94a3b8}
+  .pls{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+  .pl{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;border-radius:20px;padding:3px 9px;background:#e2e8f0;color:#0f172a;white-space:nowrap}
+  .pl.p{background:rgba(59,130,246,.14);color:#2563eb}
+  .pl.w{background:transparent;border:1.5px dashed #94a3b8;color:#64748b;font-weight:600}
+  .apc{border:1.5px solid #cbd5e1;border-radius:14px;background:#f8fafc;margin-top:9px;overflow:hidden}
+  .apc.open{border-color:#3b82f6}
+  .apc .aph{display:flex;align-items:center;gap:10px;padding:10px 11px;cursor:pointer}
+  .apc .apn{flex:0 0 auto;min-width:52px;text-align:center;border:1px solid #cbd5e1;border-radius:10px;padding:4px 6px;background:#fff}
+  .apc .apn small{display:block;font-size:9.5px;letter-spacing:1.5px;color:#94a3b8;font-weight:700;line-height:1.2}
+  .apc .apn b{display:block;font-size:22px;line-height:1.05;color:#0f172a}
+  .apc .mid{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+  .apc .mid .sm{flex:1 0 100%;font-size:11.5px;color:#64748b}
+  .apc .apr{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:6px;color:#64748b;font-size:14px}
+  .apc .apr button{font-size:13px;border:1px solid #93c5fd;border-radius:8px;padding:2px 8px;background:#fff;color:#2563eb;font-weight:700;line-height:1.5}
+  .apc .cls{border-top:1px solid #e2e8f0;background:#fff}
+  .apc .cr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid #e2e8f0}
+  .apc .cr:last-child{border-bottom:0}
+  .apc .cr .n{min-width:0;font-weight:700;font-size:13.5px;color:#0f172a}.apc .cr .n small{display:block;font-weight:500;font-size:11.5px;color:#64748b}
+  .apc .cr .sg{flex:0 0 auto;display:flex;align-items:center;gap:5px;font-weight:800;font-size:12.5px}
+  .sb{display:inline-flex;gap:2px;align-items:flex-end;height:14px}.sb i{width:4px;border-radius:1px;background:#cbd5e1;display:block}
+  .apc .none{padding:10px 12px;font-size:12px;color:#64748b}
+  .apc .more{display:block;width:100%;text-align:center;font-size:12px;color:#64748b;padding:8px;border-top:1px solid #e2e8f0;background:transparent}
+  .apc .acts{display:flex;gap:8px;padding:9px 11px 11px;background:#fff;border-top:1px solid #e2e8f0}
+  .apc .acts button{flex:1;border:1.5px dashed #93c5fd;border-radius:11px;padding:10px 4px;font-weight:700;font-size:13px;color:#2563eb;background:transparent}
+  .apc .ed,.apc .clf{padding:10px 11px 11px;background:rgba(59,130,246,.07);border-top:1px solid #bfdbfe}
+  .apc .l{font-size:11px;color:#64748b;margin:8px 0 3px}.apc .l:first-child{margin-top:0}
+  .apc .row{display:flex;gap:6px;align-items:center}
+  .apc .row .pre{font-weight:800;color:#64748b;font-size:15px;white-space:nowrap}
+  #sheetBody .apc input,#sheetBody .apc select,#sheetBody .apc textarea{min-width:0;width:100%;border:1px solid #3b82f6;border-radius:9px;padding:8px 10px;font-size:16px;font-weight:700;color:#0f172a;background:#fff}
+  #sheetBody .apc textarea{font-size:13px;font-weight:500;min-height:92px}
+  .apc .two{display:grid;grid-template-columns:1fr 1.4fr;gap:8px}
+  .apc .bt{display:flex;gap:8px;margin-top:11px}
+  .apc .bt button{flex:1;border-radius:10px;padding:10px 4px;font-weight:800;font-size:14px;border:1px solid #cbd5e1;background:#fff;color:#334155}
+  .apc .bt button.g{background:#2563eb;border-color:#2563eb;color:#fff}
+  .apc .bt button.r{border-color:#ef4444;color:#dc2626}
+  .apadd{display:block;width:100%;margin-top:9px;text-align:center;border:1.5px dashed #7dd3fc;border-radius:12px;padding:11px;font-weight:700;font-size:14px;color:#0ea5e9;background:transparent}
+  html.dark .twcard{background:#121212;border-color:#2e2e32}html.dark .twcard .t1 b,html.dark .twcard .ipl{color:#f5f5f5}html.dark .twcard .lb{color:#9ca3af}
+  html.dark .twc small{color:#6aaeff}
+  html.dark .pl{background:#1c1c20;color:#f5f5f5}html.dark .pl.p{background:rgba(59,130,246,.2);color:#6aaeff}html.dark .pl.w{background:transparent;border-color:#3f3f46;color:#9ca3af}
+  html.dark .apc{background:#121212;border-color:#2e2e32}html.dark .apc.open{border-color:#3b82f6}
+  html.dark .apc .apn{background:#000;border-color:#2e2e32}html.dark .apc .apn b{color:#f5f5f5}
+  html.dark .apc .mid .sm,html.dark .apc .apr,html.dark .apc .none,html.dark .apc .l,html.dark .apc .cr .n small,html.dark .apc .more{color:#9ca3af}
+  html.dark .apc .apr button{background:#1c1c20;border-color:#3b4a66;color:#93c5fd}
+  html.dark .apc .cls,html.dark .apc .acts{background:#0a0a0a;border-color:#2e2e32}
+  html.dark .apc .cr{border-color:#2e2e32}html.dark .apc .cr .n{color:#f5f5f5}html.dark .apc .more{border-color:#2e2e32}
+  html.dark .sb i{background:#3f3f46}
+  html.dark .apc .acts button{border-color:#38bdf8;color:#38bdf8}
+  html.dark .apc .ed,html.dark .apc .clf{background:rgba(59,130,246,.1);border-color:#1e3a8a}
+  html.dark #sheetBody .apc input,html.dark #sheetBody .apc select,html.dark #sheetBody .apc textarea{background:#000!important;color:#f5f5f5!important;border-color:#3b82f6!important}
+  html.dark .apc .row .pre{color:#9ca3af}
+  html.dark .apc .bt button{background:#1c1c20;border-color:#3f3f46;color:#e5e7eb}html.dark .apc .bt button.g{background:#2563eb;border-color:#2563eb;color:#fff}html.dark .apc .bt button.r{border-color:#ef4444;color:#fca5a5}
+  html.dark .apadd{border-color:#38bdf8;color:#38bdf8}
+  #sheetBody .apc ::placeholder{color:#94a3b8;font-weight:500}
+  html.dark #sheetBody .apc ::placeholder{color:#6b7280}
   /* Tema escuro (azul Ultranet) */
   html.dark #sheet,html.dark #menu>div,html.dark #nbModal>div,html.dark #stModal>div,html.dark #stPick>div,html.dark #ceoPick>div,html.dark #bulkModal>div,html.dark #cfModal>div,html.dark #vlModal>div,html.dark #vlanModal>div,html.dark #helpModal>div,html.dark #perModal>div,html.dark #ptModal>div,html.dark #ebModal>div,html.dark #loginForm,html.dark .bg-white{background:#000000!important}
   html.dark #tabs .bg-white{background:#e2e8f0!important}
@@ -785,7 +847,7 @@
       <li><b>Card · PON:</b> mostra Caixa / CARD / PON / Fibra / VLAN no lugar do nome, com a borda na cor do tubo.</li>
       <li><b>Cabos:</b> liga e desliga o desenho dos cabos.</li>
       <li><b>👤 Conta (só no login do Gustavo):</b> em ⚙ Configurações, toque em <b>Conta</b>. A chavinha da <b>Ultranet</b> liga e desliga a edição: desligada, essa conta só vê o mapa (olhinho, caixas, clientes e as torres do armário continuam abrindo) e não consegue editar nem salvar. Na conta travada aparece um <b>cadeadinho</b> ao lado do ?: fechado = só visualiza, aberto = pode editar. Para uma pessoa nova: crie o login dela no Firebase (Authentication → Add user) e depois toque em <b>＋ Adicionar pessoa</b> e digite o e-mail. A lixeira tira o acesso.</li>
-      <li><b>Armário — torres:</b> na ficha do armário, escolha a torre (Principal, Caixa d'água, Da Pedra). Cada torre tem a sua lista de <b>AP</b> e de <b>PON</b>. O <b>lápis ✏️</b> muda o nome da torre e a faixa de IP (3 primeiros números); o <b>＋</b> cria outra torre. Toque no número do AP, ou na caixinha da PON, para escrever.</li>
+      <li><b>Armário — torres:</b> na ficha do armário, escolha a torre (Principal, Caixa d'água, Da Pedra). Cada torre tem a sua lista de <b>AP</b> e de <b>PON</b>. O <b>lápis ✏️</b> muda o nome da torre e a faixa de IP (3 primeiros números); o <b>＋</b> cria outra torre. Cada AP é um cartão: toque nele para ver os <b>clientes</b> (nome, sinal e IP); o <b>✏️</b> do AP muda número, IP do painel e <b>porta do switch</b>. Em <b>＋ Cliente</b> você escreve um por um; em <b>📋 Colar lista</b> cole a tabela “Stations” do painel e o app lê tudo. Toque na caixinha da PON para escrever.</li>
       <li><b>Caixas:</b> liga e desliga as caixas dos clientes e também as emendas, casa/loja e outros nomes diferentes, a zona rural e o armário.</li>
       <li><b>CEO:</b> liga e desliga as CEOs.</li>
       <li>Bolinha acesa (colorida) = aparecendo; apagada (cinza) = escondida. A cor é a da barra de cima. As escolhas ficam lembradas no aparelho. Ao abrir o editor de cabos, os cabos aparecem de novo para você poder mexer.</li>
@@ -1035,7 +1097,7 @@ function rebuildRegions(){            // nomes das cidades: padrão + renomeadas
   Object.keys(REGION_DEF).forEach(k=>{ REGIONS[k]=(state.cityNames&&state.cityNames[k])||REGION_DEF[k]; });
   (state.cityExtra||[]).forEach(c=>{ REGIONS[c.id]=c.name; });
 }
-const APP_VERSION = "3.71";
+const APP_VERSION = "3.72";
 const TEST_MODE = false;   // true = arquivo de teste (usa uma cópia dos dados) · false = site real
 const KEY_STATE = TEST_MODE?"ftth_state_test":"ftth_state_v1", KEY_NET = TEST_MODE?"ftth_net_test":"ftth_net_v1";
 const DOC_STATE = TEST_MODE?"state_teste":"state", DOC_NET = TEST_MODE?"net_teste":"net";
@@ -1668,7 +1730,7 @@ function cancelDraft(){
 function settleDraft(){ if(!draftDirty) return; if(confirm("Salvar as alterações desta caixa?\n\nOK = Salvar\nCancelar = Descartar as alterações")) commitDraft(); else cancelDraft(); }
 function closeSheet(){ if(draftDirty) settleDraft(); sheet.classList.add("closed"); sheet.style.removeProperty("max-height"); currentId=null; draftBase=null; draftDirty=false; drawDraftBar(); updSheetBack(); }
 function openSheet(id){
-  if(id!==currentId) apEd={};
+  if(id!==currentId){ apEd={}; clForm=null; clPaste=null; }
   if(rpOpenId) rpClose();
   if(draftDirty && id!==currentId) settleDraft();
   if(id!==currentId){ sheet.style.removeProperty("max-height"); colEdit=null; pcOpen=null; showAddSel=false; vlOpen=false; portMark=false; currentId=id; takeBase(); draftDirty=false; drawDraftBar(); const _p=byId[id]; if(_p&&(_p.type==="ceo"||_p.type==="cto")) loadPhotos(id); }
@@ -1688,6 +1750,33 @@ const INP="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-base te
 const PLUG_IN="flex:1;min-width:0;width:100%;font-size:12px;padding:3px 4px;border:1px solid #94a3b8;border-radius:5px;color:#0f172a;background:#fff";
 const plugBox=(n,on)=>`<span style="flex:0 0 auto;width:17px;height:17px;border-radius:3px;background:${on?"#2563eb":"#94a3b8"};color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center">${n}</span>`;
 const armTw={}, armEd={}; let apEd={}; const armInfoOpen={};
+const apOpen={}, apAll={}; let clForm=null, clPaste=null;
+const attv=v=>esc(String(v==null?"":v)).replace(/"/g,"&quot;");
+function sigInfo(s){ if(s==null||s===""||isNaN(s)) return {n:0,c:"#94a3b8"}; s=+s; return s>=-60?{n:4,c:"#16a34a"}:s>=-66?{n:3,c:"#16a34a"}:s>=-72?{n:2,c:"#d97706"}:{n:1,c:"#dc2626"}; }
+const sigBars=(n,c)=>`<span class="sb">${[5,8,11,14].map((h,i)=>`<i style="height:${h}px${i<n?";background:"+c:""}"></i>`).join("")}</span>`;
+function apFullIp(tw,x){ const v=String((x&&x.ip)||"").trim(); if(!v) return ""; return (/^\d{1,3}$/.test(v)&&tw&&tw.ip)?tw.ip+"."+v:v; }
+const IPV4=/^\d{1,3}(\.\d{1,3}){3}$/;
+/* lê a tabela "Stations" do painel (airOS) copiada e colada: nome, sinal e IP de cada cliente */
+function parseSta(txt){
+  const out=[], seen={}, MAC=/^([0-9a-f]{2}[:-]){5}[0-9a-f]{2}$/i, SIG=/^-\d{2,3}(?:\s*dBm)?$/i;
+  String(txt||"").split(/\r?\n/).forEach(line=>{
+    line=line.trim(); if(!line) return;
+    let tk=line.split(/\t+/).map(x=>x.trim()).filter(Boolean); if(tk.length<2) tk=line.split(/\s{2,}/).map(x=>x.trim()).filter(Boolean);
+    let ip="", sg=null, name="";
+    if(tk.length>=2){
+      const ti=tk.findIndex(x=>SIG.test(x)); if(ti>=0) sg=parseInt(tk[ti],10);
+      const ipt=tk.slice().reverse().find(x=>IPV4.test(x)); if(ipt) ip=ipt;
+      const cand=tk.slice(0,ti>=0?ti:tk.length).filter(x=>!MAC.test(x)&&!IPV4.test(x)&&!/^[\d.,:\/\s%-]+$/.test(x)&&!/^(kick|run)$/i.test(x));
+      name=cand.length?cand[cand.length-1]:"";
+    } else {
+      const m=/^(?:(?:[0-9a-f]{2}[:-]){5}[0-9a-f]{2}\s+)?(.*?)\s+(-\d{2,3})\b(?:\s*dBm)?(.*)$/i.exec(line);
+      if(m){ name=m[1].trim(); sg=+m[2]; const q=/\b(\d{1,3}(?:\.\d{1,3}){3})\b/.exec(m[3]||""); if(q) ip=q[1]; }
+    }
+    if(!name||(!ip&&sg===null)) return;
+    const key=ip||name.toLowerCase(); if(seen[key]) return; seen[key]=1;
+    out.push({n:name.slice(0,60),s:sg,ip:ip});
+  });
+  return out; }
 /* botão "‹ Voltar" do armário: aparece quando tem algo aberto dentro (informações das CEOs, edição da torre ou do AP) e fecha só isso, sem fechar o armário */
 function armSub(it){ return !!it&&it.type==="arm"&&!!(armInfoOpen[it.id]||armEd[it.id]||Object.keys(apEd).some(k=>k.indexOf(it.id+":")===0&&apEd[k])); }
 function updSheetBack(){ const b=document.getElementById("sheetBack"); if(b) b.classList.toggle("hidden",!armSub(currentId?byId[currentId]:null)); }
@@ -1708,15 +1797,43 @@ function specialSheet(it,gm){
   }
   const {ar:a,i:twi,t:tw}=armTower(id), olt=a.olt||{}, ed=!!armEd[id];
   const ipP=(tw.ip||"").split("."), ipTxt=tw.ip?`${att(tw.ip)}<em>.___</em>`:`<em>não definida</em>`;
-  const chips=a.towers.map((x,i)=>`<button data-a="twsel" data-i="${i}" class="twc${i===twi?" on":""}">${att(x.n||"Torre")}${i===twi&&!ed&&!RO?" ✏️":""}</button>`).join("")+`<button data-a="twnew" class="twc plus" title="Adicionar torre">＋</button>`;
+  const chips=a.towers.map((x,i)=>`<button data-a="twsel" data-i="${i}" class="twc${i===twi?" on":""}"><small>TORRE ${i+1}</small>${att(x.n||"Torre")}${i===twi&&!ed&&!RO?" ✏️":""}</button>`).join("")+`<button data-a="twnew" class="twc plus" title="Adicionar torre">＋</button>`;
   const ipBox=ed?`<div class="twedit"><div class="l">Nome da torre</div><div class="row"><input id="spTwN" value="${att(tw.n)}" maxlength="30"><button data-a="twok" class="twok" title="Confirmar">✓</button><button data-a="twdel" class="twbin" title="Excluir esta torre">${ICO_TRASH}</button></div>
-      <div class="l" style="margin-top:10px">Faixa de IP (3 primeiros números)</div><div class="row"><input id="spIp1" class="oct" inputmode="numeric" maxlength="3" value="${att(ipP[0]||"")}"><span class="dot">.</span><input id="spIp2" class="oct" inputmode="numeric" maxlength="3" value="${att(ipP[1]||"")}"><span class="dot">.</span><input id="spIp3" class="oct" inputmode="numeric" maxlength="3" value="${att(ipP[2]||"")}"><span class="dot">.</span><span class="dot">___</span></div></div>`
-    :`<div class="ipbx"><span>Faixa de IP desta torre</span><span style="display:flex;align-items:center;color:inherit"><b>${ipTxt}</b><button data-a="twedit" class="pen" title="Editar nome e faixa de IP">✏️</button></span></div>`;
+      <div class="l" style="margin-top:10px">Faixa de IP (3 primeiros números)</div><div class="row"><input id="spIp1" class="oct" inputmode="numeric" maxlength="3" value="${att(ipP[0]||"")}"><span class="dot">.</span><input id="spIp2" class="oct" inputmode="numeric" maxlength="3" value="${att(ipP[1]||"")}"><span class="dot">.</span><input id="spIp3" class="oct" inputmode="numeric" maxlength="3" value="${att(ipP[2]||"")}"><span class="dot">.</span><span class="dot">___</span></div>
+      <div class="l" style="margin-top:10px">Switch onde os APs ligam (opcional)</div><div class="row"><input id="spTwSw" value="${att(tw.sw||"")}" maxlength="20" placeholder="Ex.: sw02"></div></div>`
+    :`<div class="twcard"><div class="t1"><b>Torre ${twi+1} · ${att(tw.n)}</b><button data-a="twedit" class="pen" title="Editar nome e faixa de IP">✏️</button></div><div class="lb">Faixa de IP desta torre</div><div class="ipl">${ipTxt}</div><div class="pls">${tw.sw?`<span class="pl p">🔌 switch ${att(tw.sw)}</span>`:""}<span class="pl">📡 ${tw.aps.length} AP${tw.aps.length===1?"":"s"}</span><span class="pl">👥 ${tw.aps.reduce((n,x)=>n+(Array.isArray(x.cl)?x.cl.length:0),0)} cliente${tw.aps.reduce((n,x)=>n+(Array.isArray(x.cl)?x.cl.length:0),0)===1?"":"s"}</span></div></div>`;
+  const PORTS=["",...Array.from({length:24},(_,k)=>"ether"+(k+1)),"sfp1","sfp2","sfp3","sfp4","sfpplus1","sfpplus2","sfpplus3","sfpplus4"];
   const apT=(x,i)=>{ const m=/^AP[\s-]*(\d.*|)$/i.exec(x.n||""), lab=m?"AP":"", v=m?m[1]:(x.n||"");
-    const e=!!apEd[id+":"+i];
-    return `<div class="apt"><small>${lab||"&nbsp;"}</small><input class="ti${e?"":" lk"}" ${e?"":"readonly "}data-a="apf" data-i="${i}" data-pre="${lab?1:0}" value="${att(v)}" maxlength="12" placeholder="nº" enterkeyhint="done"><div class="apbs"><button data-a="apedit" data-i="${i}" class="apbtn">${e?"OK":"Editar"}</button>${e?`<button data-a="apdel" data-i="${i}" class="apbtn red">Apagar</button>`:""}</div></div>`; };
+    const k=id+":"+i, kk=id+":"+twi+":"+i, e=!!apEd[k], op=!!apOpen[kk]||e;
+    const cls=Array.isArray(x.cl)?x.cl:[], ipf=apFullIp(tw,x);
+    const worst=cls.reduce((a,c)=>(c.s!=null&&c.s!==""&&!isNaN(c.s)&&(a===null||+c.s<a))?+c.s:a,null);
+    const pills=(x.pt?`<span class="pl p">🔌 porta ${att(x.pt)}</span>`:`<span class="pl w">🔌 sem porta</span>`)+`<span class="pl">👥 ${cls.length}</span>`+(ipf?`<span class="pl">🌐 ${att(ipf)}</span>`:`<span class="pl w">🌐 sem IP</span>`)+(worst!==null?`<div class="sm">pior sinal ${worst} dBm</div>`:"");
+    let h=`<div class="apc${op?" open":""}"><div class="aph" data-a="apx" data-i="${i}"><div class="apn"><small>${lab||"&nbsp;"}</small><b>${att(v||"?")}</b></div><div class="mid">${pills}</div><div class="apr"><span>${op?"▲":"▼"}</span><button data-a="apedit" data-i="${i}">${e?"OK":"✏️"}</button></div></div>`;
+    if(e){
+      const opts=PORTS.concat(x.pt&&PORTS.indexOf(x.pt)<0?[x.pt]:[]).map(p=>`<option value="${att(p)}"${p===(x.pt||"")?" selected":""}>${p?att(p):"— sem porta —"}</option>`).join("");
+      h+=`<div class="ed"><div class="l">Número do AP</div><input data-a="apf" data-i="${i}" data-pre="${lab?1:0}" value="${att(v)}" maxlength="12" placeholder="nº" enterkeyhint="done">
+        <div class="l">IP do painel${tw.ip?" (só o último número)":""}</div><div class="row">${tw.ip?`<span class="pre">${att(tw.ip)}.</span>`:""}<input data-a="apip" data-i="${i}" value="${att(x.ip||"")}" maxlength="15" inputmode="decimal" placeholder="${tw.ip?"2":"10.233.163.2"}"></div>
+        <div class="l">Porta do switch</div><select data-a="appt" data-i="${i}">${opts}</select>
+        <div class="bt"><button data-a="apedit" data-i="${i}" class="g">OK</button><button data-a="apdel" data-i="${i}" class="r">Apagar AP</button></div></div>`;
+    }
+    if(op){
+      const all=!!apAll[kk], shown=all?cls:cls.slice(0,6);
+      h+=`<div class="cls">${cls.length?shown.map((c,j)=>{ const si=sigInfo(c.s); return `<div class="cr" data-a="clrow" data-i="${i}" data-j="${j}"><div class="n">${att(c.n)}${c.ip?`<small>${att(c.ip)}</small>`:""}</div><div class="sg" style="color:${si.c}">${si.n?sigBars(si.n,si.c):""}${c.s!=null&&c.s!==""?att(c.s)+" dBm":""}</div></div>`; }).join(""):`<div class="none">Nenhum cliente cadastrado neste AP.</div>`}${cls.length>6?`<button data-a="apall" data-i="${i}" class="more">${all?"mostrar menos ▴":`+ ${cls.length-6} cliente${cls.length-6===1?"":"s"} · ver todos ▾`}</button>`:""}</div>`;
+      if(!RO){
+        if(clForm&&clForm.id===id&&clForm.tw===twi&&clForm.i===i){ const c=clForm.j!=null?cls[clForm.j]||{}:{};
+          h+=`<div class="clf"><div class="l">Nome do cliente</div><input id="clN" value="${att(c.n||"")}" maxlength="60" placeholder="Nome">
+            <div class="two"><div><div class="l">Sinal (dBm)</div><input id="clS" value="${att(c.s==null?"":c.s)}" maxlength="4" inputmode="numeric" placeholder="-64"></div><div><div class="l">IP do cliente</div><input id="clIp" value="${att(c.ip||"")}" maxlength="15" inputmode="decimal" placeholder="${tw.ip?tw.ip+".32":"10.233.163.32"}"></div></div>
+            <div class="bt"><button data-a="clok" class="g">OK</button>${clForm.j!=null?`<button data-a="clrm" class="r">Apagar</button>`:""}<button data-a="clcan">Cancelar</button></div></div>`;
+        } else if(clPaste&&clPaste.id===id&&clPaste.tw===twi&&clPaste.i===i){
+          if(!clPaste.rows) h+=`<div class="clf"><div class="l">Cole aqui a tabela “Stations” do painel (copie na tela do AP e cole)</div><textarea id="clTx" placeholder="Nome   sinal   IP …">${esc(clPaste.tx||"")}</textarea><div class="bt"><button data-a="clread" class="g">Ler</button><button data-a="clcan">Cancelar</button></div></div>`;
+          else h+=`<div class="clf"><div><b>Achei ${clPaste.rows.length} cliente${clPaste.rows.length===1?"":"s"}:</b> ${clPaste.rows.slice(0,4).map(c=>att(c.n)).join(", ")}${clPaste.rows.length>4?"…":""}</div><div class="l">Este AP tem hoje ${cls.length} cliente${cls.length===1?"":"s"}. O que fazer?</div>
+            <div class="bt" style="flex-direction:column"><button data-a="clupd" class="g">Atualizar (adiciona os novos e atualiza o sinal)</button><button data-a="clrep" class="r">Trocar a lista inteira (apaga a atual)</button><button data-a="clcan">Cancelar</button></div></div>`;
+        } else h+=`<div class="acts"><button data-a="cladd" data-i="${i}">＋ Cliente</button><button data-a="clpaste" data-i="${i}">📋 Colar lista</button></div>`;
+      }
+    }
+    return h+`</div>`; };
   const ponT=(x,i)=>`<div class="apt"><button data-a="pondel" data-i="${i}" class="tx" title="Apagar esta PON">×</button><small style="text-align:left;padding-left:2px">PON</small><input class="pf" data-a="ponn" data-i="${i}" value="${att(x.n)}" maxlength="20" placeholder="Ex.: PON 8"></div>`;
-  const rows=tw.aps.map(apT).join("")+`<button data-a="apadd" class="apt add"><b>＋</b><small>Adicionar</small></button>`;
+  const rows=tw.aps.map(apT).join("")+`<button data-a="apadd" class="apadd">＋ Adicionar AP</button>`;
   const ponRows=tw.pons.map(ponT).join("")+`<button data-a="ponadd" class="apt add"><b>＋</b><small>Adicionar</small></button>`;
   const ceoAt=(sl,n)=>items.filter(x=>x.type==="ceo"&&x.region===it.region).filter(x=>{ const q=parseCeo(x.desc); return q.card!=null&&q.pon!=null&&+q.card===+sl&&+q.pon===+n; });
   const cards=a.cards||[], val=p=>p?(p.t!==undefined?p.t:[p.f,p.d].filter(x=>String(x||"").trim()).join(" ")):"";
@@ -1729,8 +1846,8 @@ function specialSheet(it,gm){
   return nm+`<div class="mt-3 text-sm font-bold text-slate-800">🗼 Qual torre?</div>
     <div class="twrow">${chips}</div>${ipBox}
     <div class="mt-3 text-sm font-bold text-slate-800">📡 Antenas (AP) desta torre</div>
-    <div class="apg">${rows}</div>
-    <div class="mt-1 text-xs text-slate-500">Toque em <b>Editar</b> para mudar o número. Cada torre tem a sua lista.</div>
+    <div>${rows}</div>
+    <div class="mt-1 text-xs text-slate-500">Toque no AP para ver os clientes. O <b>✏️</b> muda número, IP e porta. Cada torre tem a sua lista.</div>
     <div class="fibdiv"><b>🧵 Rede de fibra</b></div>
     <div class="mt-3 text-sm font-bold text-slate-800">🟢 PON (saídas) desta torre</div>
     <div class="apg p2">${ponRows}</div>
@@ -1812,7 +1929,7 @@ function drawSheet(){
 body.addEventListener("click",e=>{
   const b=e.target.closest("[data-a]"); if(!b) return;
   const it=byId[currentId]; if(!it) return; const a=b.dataset.a, cl=clientsOf(it.id);
-  if(RO&&!["close","gotobox","fview","hall","arminfo","twsel"].includes(a)) return;
+  if(RO&&!["close","gotobox","fview","hall","arminfo","twsel","apx","apall"].includes(a)) return;
   if(a==="close") return closeSheet();
   if(a==="add") return addClient();
   if(a==="pmark"){ portMark=!portMark; drawSheet(); return; }
@@ -1879,19 +1996,39 @@ body.addEventListener("click",e=>{
     ar.cards.push({s:String(+sv),t,p:Array.from({length:(CARD_T[t]||CARD_T.CTRL)[1]},()=>({t:""}))});
     ar.cards.sort((x,y)=>(isD(x.t)-isD(y.t))||(+x.s-+y.s)); save(); drawSheet(); return; }
   if(a==="movehere"){ setEdit(true); toast("Arraste o ponto para o novo lugar."); return; }
-  if(a==="apadd"){ const {t}=armTower(it.id); t.aps.push({n:"AP "+(t.aps.length+1)}); apEd[it.id+":"+(t.aps.length-1)]=true; save(); drawSheet(); return; }
-  if(a==="apedit"){ const k=it.id+":"+b.dataset.i; if(apEd[k]) delete apEd[k]; else apEd[k]=true; drawSheet(); if(apEd[k]){ const f=document.querySelector('#sheetBody input[data-a="apf"][data-i="'+b.dataset.i+'"]'); if(f){ f.focus(); try{ f.select(); }catch(_){} } } return; }
+  if(a==="apadd"){ const {t,i:tw}=armTower(it.id); t.aps.push({n:"AP "+(t.aps.length+1),cl:[]}); apEd[it.id+":"+(t.aps.length-1)]=true; apOpen[it.id+":"+tw+":"+(t.aps.length-1)]=true; save(); drawSheet(); return; }
+  if(a==="apx"){ const {i:tw}=armTower(it.id), k=it.id+":"+tw+":"+b.dataset.i; if(apOpen[k]) delete apOpen[k]; else apOpen[k]=true; clForm=null; clPaste=null; drawSheet(); return; }
+  if(a==="apall"){ const {i:tw}=armTower(it.id), k=it.id+":"+tw+":"+b.dataset.i; apAll[k]=!apAll[k]; drawSheet(); return; }
+  if(a==="apedit"){ const k=it.id+":"+b.dataset.i; if(apEd[k]) delete apEd[k]; else { apEd[k]=true; apOpen[it.id+":"+(armTw[it.id]|0)+":"+b.dataset.i]=true; } drawSheet(); if(apEd[k]){ const f=document.querySelector('#sheetBody input[data-a="apf"][data-i="'+b.dataset.i+'"]'); if(f){ f.focus(); try{ f.select(); }catch(_){} } } return; }
   if(a==="arminfo"){ armInfoOpen[it.id]=!armInfoOpen[it.id]; drawSheet(); return; }
-  if(a==="apdel"){ const {t}=armTower(it.id), i=+b.dataset.i; if(t.aps[i]&&confirm(`Apagar o ${t.aps[i].n||"AP"}?`)){ t.aps.splice(i,1); apEd={}; save(); drawSheet(); } return; }
+  if(a==="apdel"){ const {t}=armTower(it.id), i=+b.dataset.i, nc=t.aps[i]&&Array.isArray(t.aps[i].cl)?t.aps[i].cl.length:0; if(t.aps[i]&&confirm(`Apagar o ${t.aps[i].n||"AP"}${nc?` e os ${nc} clientes dele`:""}?`)){ t.aps.splice(i,1); apEd={}; for(const q in apOpen) if(q.indexOf(it.id+":")===0) delete apOpen[q]; for(const q in apAll) if(q.indexOf(it.id+":")===0) delete apAll[q]; clForm=null; clPaste=null; save(); drawSheet(); } return; }
+  if(a==="cladd"){ const {i:tw}=armTower(it.id); clForm={id:it.id,tw,i:+b.dataset.i,j:null}; clPaste=null; drawSheet(); const f=document.getElementById("clN"); if(f) f.focus(); return; }
+  if(a==="clrow"){ const {i:tw}=armTower(it.id); clForm={id:it.id,tw,i:+b.dataset.i,j:+b.dataset.j}; clPaste=null; drawSheet(); const f=document.getElementById("clN"); if(f) f.focus(); return; }
+  if(a==="clcan"){ clForm=null; clPaste=null; drawSheet(); return; }
+  if(a==="clpaste"){ const {i:tw}=armTower(it.id); clPaste={id:it.id,tw,i:+b.dataset.i,tx:"",rows:null}; clForm=null; drawSheet(); const f=document.getElementById("clTx"); if(f) f.focus(); return; }
+  if(a==="clread"){ if(!clPaste) return; const f=document.getElementById("clTx"); clPaste.tx=f?f.value:""; const r=parseSta(clPaste.tx); if(!r.length){ toast("Não achei clientes nesse texto. Copie a tabela “Stations” do painel."); return; } clPaste.rows=r; drawSheet(); return; }
+  if(a==="clrep"||a==="clupd"){ if(!clPaste||!clPaste.rows) return; const {t}=armTower(it.id), x=t.aps[clPaste.i]; if(!x) return; const rows=clPaste.rows;
+    if(a==="clrep"){ x.cl=rows.map(c=>({n:c.n,s:c.s,ip:c.ip})); }
+    else { x.cl=Array.isArray(x.cl)?x.cl:[]; rows.forEach(c=>{ const ex=x.cl.find(y=>(c.ip&&y.ip===c.ip)||(!c.ip&&y.n&&y.n.toLowerCase()===c.n.toLowerCase())); if(ex){ if(c.s!==null) ex.s=c.s; if(c.ip&&!ex.ip) ex.ip=c.ip; } else x.cl.push({n:c.n,s:c.s,ip:c.ip}); }); }
+    clPaste=null; save(); drawSheet(); toast("✔ Lista de clientes atualizada"); return; }
+  if(a==="clok"||a==="clrm"){ if(!clForm) return; const {t}=armTower(it.id), x=t.aps[clForm.i]; if(!x) return; x.cl=Array.isArray(x.cl)?x.cl:[];
+    if(a==="clrm"){ if(clForm.j!=null) x.cl.splice(clForm.j,1); clForm=null; save(); drawSheet(); return; }
+    const g=k=>(document.getElementById(k).value||"").trim(), n=g("clN"); let sg=g("clS").replace(",","."), ip=g("clIp");
+    if(!n){ toast("Escreva o nome do cliente."); return; }
+    let sv=null; if(sg!==""){ sv=Number(sg); if(isNaN(sv)){ toast("Sinal: só número (ex.: -64)."); return; } if(sv>0) sv=-sv; sv=Math.round(sv); }
+    if(/^\d{1,3}$/.test(ip)&&t.ip) ip=t.ip+"."+ip;
+    if(ip&&!IPV4.test(ip)){ toast("IP do cliente: 4 números separados por ponto (ex.: 10.233.163.32)."); return; }
+    const o={n:n,s:sv,ip:ip}; if(clForm.j==null) x.cl.push(o); else x.cl[clForm.j]=o;
+    clForm=null; save(); drawSheet(); return; }
   if(a==="ponadd"){ const {t}=armTower(it.id); t.pons.push({n:"PON "+(t.pons.length+1)}); save(); drawSheet(); return; }
   if(a==="pondel"){ const {t}=armTower(it.id), i=+b.dataset.i; if(t.pons[i]&&confirm(`Apagar a ${t.pons[i].n||"PON"}?`)){ t.pons.splice(i,1); save(); drawSheet(); } return; }
-  if(a==="twsel"){ const ar=armData(it.id), i=+b.dataset.i; if(RO){ armTw[it.id]=i; armEd[it.id]=false; drawSheet(); return; } if(i===(armTw[it.id]|0)&&!armEd[it.id]){ armEd[it.id]=true; } else { armTw[it.id]=i; armEd[it.id]=false; } drawSheet(); return; }
+  if(a==="twsel"){ apEd={}; clForm=null; clPaste=null; const ar=armData(it.id), i=+b.dataset.i; if(RO){ armTw[it.id]=i; armEd[it.id]=false; drawSheet(); return; } if(i===(armTw[it.id]|0)&&!armEd[it.id]){ armEd[it.id]=true; } else { armTw[it.id]=i; armEd[it.id]=false; } drawSheet(); return; }
   if(a==="twedit"){ armEd[it.id]=true; drawSheet(); return; }
   if(a==="twnew"){ const ar=armData(it.id); ar.towers.push({n:"Nova torre",ip:"",aps:[],pons:[]}); armTw[it.id]=ar.towers.length-1; armEd[it.id]=true; save(); drawSheet(); const f=document.getElementById("spTwN"); if(f){ f.focus(); f.select(); } return; }
   if(a==="twok"){ const {t}=armTower(it.id), g=k=>(document.getElementById(k).value||"").trim(), n=g("spTwN"), q=[g("spIp1"),g("spIp2"),g("spIp3")];
     if(!n){ toast("Escreva o nome da torre."); return; }
     let ip=""; if(q.some(x=>x)){ if(!q.every(x=>/^\d{1,3}$/.test(x)&&+x<=255)){ toast("A faixa tem 3 números, cada um de 0 a 255 (ex.: 192 . 168 . 10)."); return; } ip=q.map(x=>String(+x)).join("."); }
-    t.n=n; t.ip=ip; armEd[it.id]=false; save(); drawSheet(); return; }
+    t.n=n; t.ip=ip; { const sw=document.getElementById("spTwSw"); t.sw=sw?(sw.value||"").trim():(t.sw||""); } armEd[it.id]=false; save(); drawSheet(); return; }
   if(a==="twdel"){ const {ar,i,t}=armTower(it.id); if(ar.towers.length<=1){ toast("O armário precisa ter pelo menos uma torre."); return; }
     if(!confirm(`Excluir a torre "${t.n}" com ${t.aps.length} AP e ${t.pons.length} PON? Não dá para desfazer.`)) return;
     ar.towers.splice(i,1); armTw[it.id]=0; armEd[it.id]=false; save(); drawSheet(); return; }
@@ -1921,6 +2058,8 @@ body.addEventListener("change",e=>{
     else { const r=state.rur[it.id]=state.rur[it.id]||{}; r[k]=v; }
     save(); refreshMarker(it.id); return; }
   if(it && a==="apf"){ const {t}=armTower(it.id), x=t.aps[+e.target.dataset.i]; if(x){ x.n=e.target.dataset.pre==="1"?(v?"AP "+v:"AP"):v; save(); } return; }
+  if(it && a==="apip"){ const {t}=armTower(it.id), x=t.aps[+e.target.dataset.i]; if(x){ if(v&&!/^[\d.]{1,15}$/.test(v)){ toast("IP: só números e pontos."); return; } x.ip=v; save(); } return; }
+  if(it && a==="appt"){ const {t}=armTower(it.id), x=t.aps[+e.target.dataset.i]; if(x){ x.pt=v; save(); } return; }
   if(it && a==="ponn"){ const {t}=armTower(it.id), x=t.pons[+e.target.dataset.i]; if(x){ x.n=v; save(); } return; }
   if(it && a==="ponf"){ const c=((state.arm[it.id]||{}).cards||[])[+e.target.dataset.i]; if(c){ c.p=c.p||[]; const n=+e.target.dataset.n; c.p[n]={t:v}; save(); } return; }
   if(it && a==="oltf"){ const ar=state.arm[it.id]=state.arm[it.id]||{aps:[],olt:{}}; ar.olt=ar.olt||{}; ar.olt[e.target.dataset.k]=v; save(); return; }
