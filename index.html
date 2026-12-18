@@ -314,8 +314,9 @@
   .lkb svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
   .lkb .sh{transform-origin:8px 11px;transform:rotate(-32deg);transition:transform .38s cubic-bezier(.3,1.4,.5,1)}
   .lkb.closed .sh{transform:rotate(0deg)}
-  body.ro #sheetBody button[data-a]:not([data-a=close]):not([data-a=gotobox]):not([data-a=fview]):not([data-a=hall]):not([data-a=slot]):not([data-a=arminfo]):not([data-a=twsel]):not([data-a=apx]):not([data-a=apall]){display:none!important}
+  body.ro #sheetBody button[data-a]:not([data-a=close]):not([data-a=gotobox]):not([data-a=fview]):not([data-a=hall]):not([data-a=slot]):not([data-a=arminfo]):not([data-a=twsel]):not([data-a=apx]):not([data-a=apall]):not([data-a=apsort]):not([data-a=apqx]){display:none!important}
   body.ro #sheetBody .slot,body.ro #sheetBody input,body.ro #sheetBody select,body.ro #sheetBody textarea,body.ro #sheetBody .tg,body.ro #sheetBody .pb,body.ro #sheetBody label{pointer-events:none}
+  body.ro #sheetBody input.apq{pointer-events:auto}
   body.ro #btnCabEd,body.ro #btnRp,body.ro #btnImport,body.ro #btnKml,body.ro .adv,body.ro [data-per=rur],body.ro [data-per=cid],body.ro [data-city=__manage]{display:none!important}
   /* Armário: torres, AP e PON */
   .twrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
@@ -388,8 +389,9 @@
   .apc .apn b{display:block;font-size:22px;line-height:1.05;color:#0f172a}
   .apc .mid{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
   .apc .mid .sm{flex:1 0 100%;font-size:11.5px;color:#64748b}
-  .apc .apr{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:6px;color:#64748b;font-size:14px}
-  .apc .apr button{font-size:13px;border:1px solid #93c5fd;border-radius:8px;padding:2px 8px;background:#fff;color:#2563eb;font-weight:700;line-height:1.5}
+  .apc .apr{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:40px;height:44px;margin:-6px -6px -6px 0;color:#64748b;font-size:16px}
+  .apc .mid .edp{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;line-height:1.3;border-radius:20px;padding:3px 10px;border:1.5px solid #93c5fd;color:#2563eb;background:#fff}
+  .apc .mid .edp.on{background:#2563eb;border-color:#2563eb;color:#fff}
   .apc .cls{border-top:1px solid #e2e8f0;background:#fff}
   .apc .cr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid #e2e8f0}
   .apc .cr:last-child{border-bottom:0}
@@ -430,6 +432,29 @@
   html.dark .apadd{border-color:#38bdf8;color:#38bdf8}
   #sheetBody .apc ::placeholder{color:#94a3b8;font-weight:500}
   html.dark #sheetBody .apc ::placeholder{color:#6b7280}
+  /* Armário v3.73: editar ao lado do IP, ordenar, busca, sinal fraco */
+  .pl.bad{background:rgba(220,38,38,.12);color:#dc2626}
+  .apc .upd{font-size:11.5px;color:#64748b;padding:8px 12px 0}
+  .apc .chips{display:flex;gap:6px;padding:6px 11px 8px;align-items:center;flex-wrap:wrap;font-size:12px;color:#64748b}
+  .apc .chips button{border:1.5px solid #cbd5e1;border-radius:20px;padding:3px 10px;font-weight:700;font-size:12px;color:#334155;background:transparent}
+  .apc .chips button.on{background:#2563eb;border-color:#2563eb;color:#fff}
+  .apc .cr.weak{background:rgba(220,38,38,.07)}
+  .apc .cnt{font-size:11.5px;color:#64748b;padding:6px 12px;border-top:1px solid #e2e8f0}
+  .apc .srch{position:relative;padding:9px 11px;border-top:1px solid #e2e8f0}
+  #sheetBody .apc input.apq{box-sizing:border-box;font-weight:500;font-size:16px;border-color:#cbd5e1;padding-right:34px}
+  #sheetBody .apc input.apq:focus{border-color:#3b82f6;outline:0}
+  .apc .srch button{border:0;padding:0;position:absolute;right:16px;top:50%;transform:translateY(-50%);width:28px;height:28px;font-size:15px;font-weight:800;color:#64748b;background:transparent}
+  .apc mark{background:rgba(250,204,21,.5);color:inherit;border-radius:3px;padding:0 1px}
+  html.dark .pl.bad{background:rgba(248,113,113,.18);color:#fca5a5}
+  html.dark .apc .mid .edp{background:#1c1c20;border-color:#3b4a66;color:#93c5fd}
+  html.dark .apc .mid .edp.on{background:#2563eb;border-color:#2563eb;color:#fff}
+  html.dark .apc .upd,html.dark .apc .chips,html.dark .apc .cnt{color:#9ca3af}
+  html.dark .apc .chips button{border-color:#3f3f46;color:#e5e7eb}html.dark .apc .chips button.on{background:#2563eb;border-color:#2563eb;color:#fff}
+  html.dark .apc .cr.weak{background:rgba(248,113,113,.10)}
+  html.dark .apc .cnt,html.dark .apc .srch{border-color:#2e2e32}
+  html.dark #sheetBody .apc input.apq{border-color:#3f3f46!important}html.dark #sheetBody .apc input.apq:focus{border-color:#3b82f6!important}
+  html.dark .apc .srch button{color:#9ca3af}
+  html.dark .apc mark{background:rgba(250,204,21,.4)}
   /* Tema escuro (azul Ultranet) */
   html.dark #sheet,html.dark #menu>div,html.dark #nbModal>div,html.dark #stModal>div,html.dark #stPick>div,html.dark #ceoPick>div,html.dark #bulkModal>div,html.dark #cfModal>div,html.dark #vlModal>div,html.dark #vlanModal>div,html.dark #helpModal>div,html.dark #perModal>div,html.dark #ptModal>div,html.dark #ebModal>div,html.dark #loginForm,html.dark .bg-white{background:#000000!important}
   html.dark #tabs .bg-white{background:#e2e8f0!important}
@@ -464,6 +489,36 @@
   html.dark .leaflet-tile-pane{filter:brightness(.9)}
   html.dark .tiles-street{filter:brightness(.62)}
   html.dark .leaflet-control-layers,html.dark .leaflet-bar a{background:#000000!important;color:#f2f2f2!important;border-color:#2e2e32!important}
+  /* ===== Estilo NOVO da tela inicial (Configurações → Cor da barra de cima). Só visual; tudo ligado por body.ns ===== */
+  body.ns .pill{border-width:1.5px;border-color:rgba(255,255,255,.9);padding:4px 8px;font-weight:800;box-shadow:0 2px 7px rgba(0,0,0,.45)}
+  body.ns .pill.nsi{display:inline-flex;align-items:center;height:22px;box-sizing:border-box;padding:0 9px;font-size:10.5px;background:rgba(15,23,42,.92)!important;color:#f1f5f9!important;border-width:2.5px!important;box-shadow:0 2px 7px rgba(0,0,0,.5)!important}
+  body.ns .pill.nsi.nsb{padding:0 9px 0 0}
+  body.ns .pill .nsbd{align-self:stretch;display:flex;align-items:center;padding:0 8px 0 7px;margin-right:7px;border-radius:999px 0 0 999px;font-weight:800;background:var(--c-ok,#16a34a);color:var(--tx-ok,#fff)}
+  body.ns .pill.full .nsbd{background:var(--c-full,#dc2626);color:var(--tx-full,#fff)}
+  body.ns .pill.warn .nsbd{background:var(--c-warn,#f59e0b);color:var(--tx-warn,#1c1400)}
+  body.ns .pill.ceo .nsbd{background:var(--c-ceo,#2563eb);color:var(--tx-ceo,#fff)}
+  body.ns .pill .nstx{font-weight:800;letter-spacing:.1px}
+  body.ns .pill .nssl{font-style:normal;opacity:.5;margin:0 1px}
+  html:not(.dark) body.ns .pill.nsi{background:rgba(255,255,255,.95)!important;color:#0f172a!important}
+  body.ns #fibraPanel{border-radius:20px;padding:10px 12px 12px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  html.dark body.ns #fibraPanel{background:rgba(10,10,10,.92)}
+  body.ns #fibraPanel .fh{font-size:14px;padding-bottom:8px}
+  body.ns #fibraPanel .bg2{grid-template-columns:repeat(2,minmax(104px,1fr));gap:8px;padding:0;justify-content:stretch}
+  body.ns #fibraPanel .bub{flex-direction:row;justify-content:flex-start;gap:8px;padding:8px 10px;border-radius:14px;border:1.5px solid #d5dce6;background:#f1f5f9;color:#94a3b8}
+  html.dark body.ns #fibraPanel .bub{background:#161616;border-color:#2f2f33;color:#7b7e8a}
+  body.ns #fibraPanel .bub i{width:24px;height:24px;background:none!important;border:0!important;box-shadow:none!important}
+  body.ns #fibraPanel .bub i svg{width:20px;height:20px}
+  body.ns #fibraPanel .bub small{font-size:12.5px;font-weight:800;color:inherit}
+  html.dark body.ns #fibraPanel .bub small{color:inherit}
+  body.ns #fibraPanel .bub.on{border-color:var(--ac,#0056b3);background:color-mix(in srgb,var(--ac,#0056b3) 12%,#fff);color:var(--ac,#0056b3)}
+  html.dark body.ns #fibraPanel .bub.on{border-color:var(--ac,#2f8fe8);background:color-mix(in srgb,var(--ac,#2f8fe8) 20%,#161616);color:var(--ac,#2f8fe8)}
+  body.ns #fibraPanel .bub.on::after{content:"✓";margin-left:auto;font-weight:800;font-size:13px}
+  body.ns #hdr{box-shadow:0 8px 24px rgba(0,0,0,.28)}
+  body.ns #hdr:not(:has(#results:not(.hidden))){border-radius:0 0 20px 20px}
+  body.ns .hb{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.38)}
+  body.ns #cityBtn{background:rgba(255,255,255,.22)}
+  body.ns #stats{color:#fff;border-radius:16px;padding:8px 13px;background:rgba(15,23,42,.9)!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-weight:700;border:1px solid rgba(255,255,255,.14);box-shadow:0 4px 14px rgba(0,0,0,.4)}
+  body.ns .leaflet-bar,body.ns .leaflet-control-layers{border-radius:14px!important;border:0!important;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.35)!important}
 </style>
 
 <style id="v347">
@@ -847,7 +902,7 @@
       <li><b>Card · PON:</b> mostra Caixa / CARD / PON / Fibra / VLAN no lugar do nome, com a borda na cor do tubo.</li>
       <li><b>Cabos:</b> liga e desliga o desenho dos cabos.</li>
       <li><b>👤 Conta (só no login do Gustavo):</b> em ⚙ Configurações, toque em <b>Conta</b>. A chavinha da <b>Ultranet</b> liga e desliga a edição: desligada, essa conta só vê o mapa (olhinho, caixas, clientes e as torres do armário continuam abrindo) e não consegue editar nem salvar. Na conta travada aparece um <b>cadeadinho</b> ao lado do ?: fechado = só visualiza, aberto = pode editar. Para uma pessoa nova: crie o login dela no Firebase (Authentication → Add user) e depois toque em <b>＋ Adicionar pessoa</b> e digite o e-mail. A lixeira tira o acesso.</li>
-      <li><b>Armário — torres:</b> na ficha do armário, escolha a torre (Principal, Caixa d'água, Da Pedra). Cada torre tem a sua lista de <b>AP</b> e de <b>PON</b>. O <b>lápis ✏️</b> muda o nome da torre e a faixa de IP (3 primeiros números); o <b>＋</b> cria outra torre. Cada AP é um cartão: toque nele para ver os <b>clientes</b> (nome, sinal e IP); o <b>✏️</b> do AP muda número, IP do painel e <b>porta do switch</b>. Em <b>＋ Cliente</b> você escreve um por um; em <b>📋 Colar lista</b> cole a tabela “Stations” do painel e o app lê tudo. Toque na caixinha da PON para escrever.</li>
+      <li><b>Armário — torres:</b> na ficha do armário, escolha a torre (Principal, Caixa d'água, Da Pedra). Cada torre tem a sua lista de <b>AP</b> e de <b>PON</b>. O <b>lápis ✏️</b> muda o nome da torre e a faixa de IP (3 primeiros números); o <b>＋</b> cria outra torre. Cada AP é um cartão: toque nele para ver os <b>clientes</b> (nome, sinal e IP); abrir um AP fecha o outro. Com o AP aberto, o <b>✏️ Editar</b> (ao lado do IP) muda número, IP do painel e <b>porta do switch</b>. Dá para <b>ordenar</b> (nome, pior sinal, IP) e <b>buscar</b> por nome ou IP; sinal até -68 é muito bom, de -69 a -74 razoável e -75 ou pior é atenção (fica em vermelho). Em <b>＋ Cliente</b> você escreve um por um; em <b>📋 Colar lista</b> cole a tabela “Stations” do painel e o app lê tudo. Toque na caixinha da PON para escrever.</li>
       <li><b>Caixas:</b> liga e desliga as caixas dos clientes e também as emendas, casa/loja e outros nomes diferentes, a zona rural e o armário.</li>
       <li><b>CEO:</b> liga e desliga as CEOs.</li>
       <li>Bolinha acesa (colorida) = aparecendo; apagada (cinza) = escondida. A cor é a da barra de cima. As escolhas ficam lembradas no aparelho. Ao abrir o editor de cabos, os cabos aparecem de novo para você poder mexer.</li>
@@ -917,7 +972,7 @@
       <li>Depois de uma atualização do app, abra uma vez com internet para ele guardar a versão nova.</li>
     </ul></details>
     <details class="rounded-lg border border-slate-200 px-3 py-2"><summary class="font-bold text-slate-800 cursor-pointer">⚙ Configurações</summary><ul class="list-disc pl-5 space-y-1 mt-2">
-      <li><b>⚙ Configurações → Personalizar:</b> cada item abre a sua própria tela. <b>Cor da barra de cima</b> (no tema escuro ela fica preta) · <b>Vagas ocupadas</b> · <b>Cores das caixas no mapa</b> (Disponível, Lotada e Atenção) · <b>Cores das CEOs no mapa</b> (normal, quase cheia e lotada; a borda continua com a cor da fibra) · <b>Cidades</b> (nome, <b>➕ Adicionar cidade</b> com o mapa já na cidade nova, 📍 muda o lugar e a lixeira apaga se não tiver caixas nem cabos). As cores valem só neste aparelho.</li>
+      <li><b>⚙ Configurações → Personalizar:</b> cada item abre a sua própria tela. <b>Cor da barra de cima</b> (no tema escuro ela fica preta; aqui também fica o <b>Estilo da tela inicial</b>: Clássico ou Novo) · <b>Vagas ocupadas</b> · <b>Cores das caixas no mapa</b> (Disponível, Lotada e Atenção) · <b>Cores das CEOs no mapa</b> (normal, quase cheia e lotada; a borda continua com a cor da fibra) · <b>Cidades</b> (nome, <b>➕ Adicionar cidade</b> com o mapa já na cidade nova, 📍 muda o lugar e a lixeira apaga se não tiver caixas nem cabos). As cores valem só neste aparelho.</li>
       <li><b>Vagas ocupadas (dentro das caixas):</b> na tela <b>Vagas ocupadas</b>, escolha a cor do fundo e a cor do nome das portas ocupadas. A prévia mostra como fica. A primeira bolinha de cada linha volta ao padrão. A cor da barra e a das vagas valem só no aparelho em que você escolheu; as chaves de ver caixas, CEOs e fibra e o tema escuro também.</li>
       <li><b>⚡ Ir para o Speedtest</b> (em Ferramentas) abre o aplicativo Speedtest do celular; se ele não estiver instalado, abre o site speedtest.net. A janela de Configurações abre alta: toque ou puxe o tracinho para abaixar.</li>
       <li><b>Exportar backup</b> baixa uma cópia de segurança. <b>Importar backup</b> devolve uma cópia.</li>
@@ -1097,7 +1152,10 @@ function rebuildRegions(){            // nomes das cidades: padrão + renomeadas
   Object.keys(REGION_DEF).forEach(k=>{ REGIONS[k]=(state.cityNames&&state.cityNames[k])||REGION_DEF[k]; });
   (state.cityExtra||[]).forEach(c=>{ REGIONS[c.id]=c.name; });
 }
-const APP_VERSION = "3.72";
+const APP_VERSION = "3.74";
+/* Estilo da tela inicial: Clássico (padrão) ou Novo. Só muda o visual; fica salvo só neste aparelho. */
+var NS=0; try{ NS=(JSON.parse(localStorage.getItem("ftth_look")||"{}").ns==="1")?1:0; }catch(e){}
+try{ document.body.classList.toggle("ns",!!NS); }catch(e){}
 const TEST_MODE = false;   // true = arquivo de teste (usa uma cópia dos dados) · false = site real
 const KEY_STATE = TEST_MODE?"ftth_state_test":"ftth_state_v1", KEY_NET = TEST_MODE?"ftth_net_test":"ftth_net_v1";
 const DOC_STATE = TEST_MODE?"state_teste":"state", DOC_NET = TEST_MODE?"net_teste":"net";
@@ -1320,6 +1378,11 @@ function iconFor(it){
       const parts=[pi.card?"CARD"+pi.card:"", pi.pon?"PON"+pi.pon:"", pi.fibra?"F"+pi.fibra:"", vl?"VLAN"+vl:""].filter(Boolean);
       if(parts.length && it.type==="cto") parts.unshift(nameOf(it));      // Q2 / CARD2 / PON1 / F7 / VLAN205
       if(parts.length) label = (selSet.has(it.id)?"✔ ":"")+parts.join(" / ");
+      if(parts.length && NS){            /* estilo Novo: nome da caixa num selo + mesma informação ao lado */
+        const pf=selSet.has(it.id)?"✔ ":"", nm=it.type==="cto"?parts.shift():"", tx=parts.map(esc).join(' <i class="nssl">/</i> ');
+        label = nm ? `<b class="nsbd">${pf}${esc(nm)}</b><span class="nstx">${tx}</span>` : `<span class="nstx">${pf}${tx}</span>`;
+        cls += nm?" nsi nsb":" nsi";
+      }
       const hex = pi.cor ? FIBER_HEX[String(pi.cor).toUpperCase()] : null;
       if(hex){
         const bc=`border-color:${hex};border-width:3px;box-shadow:0 0 0 1.5px rgba(0,0,0,.6),0 1px 4px rgba(0,0,0,.6)`;
@@ -1750,9 +1813,33 @@ const INP="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-base te
 const PLUG_IN="flex:1;min-width:0;width:100%;font-size:12px;padding:3px 4px;border:1px solid #94a3b8;border-radius:5px;color:#0f172a;background:#fff";
 const plugBox=(n,on)=>`<span style="flex:0 0 auto;width:17px;height:17px;border-radius:3px;background:${on?"#2563eb":"#94a3b8"};color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center">${n}</span>`;
 const armTw={}, armEd={}; let apEd={}; const armInfoOpen={};
-const apOpen={}, apAll={}; let clForm=null, clPaste=null;
+const apOpen={}, apAll={}, apQ={}; let clForm=null, clPaste=null, apSortK="sig";
 const attv=v=>esc(String(v==null?"":v)).replace(/"/g,"&quot;");
-function sigInfo(s){ if(s==null||s===""||isNaN(s)) return {n:0,c:"#94a3b8"}; s=+s; return s>=-60?{n:4,c:"#16a34a"}:s>=-66?{n:3,c:"#16a34a"}:s>=-72?{n:2,c:"#d97706"}:{n:1,c:"#dc2626"}; }
+/* faixas de sinal: até -68 muito bom (verde) · -69 a -74 razoável (laranja) · -75 ou pior = atenção (vermelho) */
+function sigInfo(s){ if(s==null||s===""||isNaN(s)) return {n:0,c:"#94a3b8"}; s=+s; return s>=-60?{n:4,c:"#16a34a"}:s>=-68?{n:3,c:"#16a34a"}:s>=-74?{n:2,c:"#d97706"}:{n:1,c:"#dc2626"}; }
+const sigWeak=s=>s!=null&&s!==""&&!isNaN(s)&&+s<=-75;
+const apFold=t=>String(t==null?"":t).split("").map(ch=>(ch.normalize("NFD")[0]||ch)).join("").toLowerCase();
+const apHl=(t,q)=>{ t=String(t==null?"":t); if(!q) return esc(t); const i=apFold(t).indexOf(q); if(i<0) return esc(t); return esc(t.slice(0,i))+"<mark>"+esc(t.slice(i,i+q.length))+"</mark>"+esc(t.slice(i+q.length)); };
+const apIpK=ip=>{ const p=String(ip||"").split("."); return p.length===4&&p.every(z=>/^\d{1,3}$/.test(z))?p.reduce((a,z)=>a*256+(+z),0):null; };
+const apTs=ms=>{ const d=new Date(ms), p=n=>String(n).padStart(2,"0"); return p(d.getDate())+"/"+p(d.getMonth()+1)+" · "+p(d.getHours())+":"+p(d.getMinutes()); };
+/* lista de clientes de um AP: ordenada, filtrada pela busca; usada também ao digitar (sem redesenhar a ficha) */
+function apListH(id,twi,i){
+  const x=((armData(id).towers[twi]||{}).aps||[])[i]; if(!x) return "";
+  const cls=Array.isArray(x.cl)?x.cl:[], kk=id+":"+twi+":"+i, q=apFold(String(apQ[kk]||"").trim());
+  if(!cls.length) return `<div class="none">Nenhum cliente cadastrado neste AP.</div>`;
+  let L=cls.map((c,j)=>({c,j}));
+  if(q) L=L.filter(o=>apFold(o.c.n).indexOf(q)>=0||apFold(o.c.ip).indexOf(q)>=0);
+  const sv=o=>(o.c.s==null||o.c.s===""||isNaN(o.c.s))?null:+o.c.s;
+  if(apSortK==="name") L.sort((a,b)=>String(a.c.n||"").localeCompare(String(b.c.n||""),"pt",{sensitivity:"base"}));
+  else if(apSortK==="ip") L.sort((a,b)=>{ const ka=apIpK(a.c.ip), kb=apIpK(b.c.ip); if(ka===null&&kb===null) return 0; if(ka===null) return 1; if(kb===null) return -1; return ka-kb; });
+  else L.sort((a,b)=>{ const sa=sv(a), sb=sv(b); if(sa===null&&sb===null) return 0; if(sa===null) return 1; if(sb===null) return -1; return sa-sb; });
+  const all=!!apAll[kk], shown=(all||q)?L:L.slice(0,6);
+  let h=shown.map(o=>{ const c=o.c, si=sigInfo(c.s); return `<div class="cr${sigWeak(c.s)?" weak":""}" data-a="clrow" data-i="${i}" data-j="${o.j}"><div class="n">${apHl(c.n,q)}${c.ip?`<small>${apHl(c.ip,q)}</small>`:""}</div><div class="sg" style="color:${si.c}">${si.n?sigBars(si.n,si.c):""}${c.s!=null&&c.s!==""?attv(c.s)+" dBm":""}</div></div>`; }).join("");
+  if(q){ if(!L.length) h=`<div class="none">Nenhum cliente encontrado.</div>`; h+=`<div class="cnt">${L.length} de ${cls.length} cliente${cls.length===1?"":"s"}</div>`; }
+  else if(cls.length>6) h+=`<button data-a="apall" data-i="${i}" class="more">${all?"mostrar menos ▴":`+ ${cls.length-6} cliente${cls.length-6===1?"":"s"} · ver todos ▾`}</button>`;
+  return h; }
+function apSearchUpd(id,tw,i){ const el=document.querySelector('#sheetBody .aplist[data-i="'+i+'"]'); if(el) el.innerHTML=apListH(id,tw,i); const xb=document.querySelector('#sheetBody .srch button[data-i="'+i+'"]'); if(xb) xb.style.display=apQ[id+":"+tw+":"+i]?"":"none"; }
+function apScroll(i){ const el=document.querySelector('#sheetBody .aph[data-i="'+i+'"]'); if(el) try{ el.closest(".apc").scrollIntoView({block:"start"}); }catch(_){} }
 const sigBars=(n,c)=>`<span class="sb">${[5,8,11,14].map((h,i)=>`<i style="height:${h}px${i<n?";background:"+c:""}"></i>`).join("")}</span>`;
 function apFullIp(tw,x){ const v=String((x&&x.ip)||"").trim(); if(!v) return ""; return (/^\d{1,3}$/.test(v)&&tw&&tw.ip)?tw.ip+"."+v:v; }
 const IPV4=/^\d{1,3}(\.\d{1,3}){3}$/;
@@ -1806,9 +1893,11 @@ function specialSheet(it,gm){
   const apT=(x,i)=>{ const m=/^AP[\s-]*(\d.*|)$/i.exec(x.n||""), lab=m?"AP":"", v=m?m[1]:(x.n||"");
     const k=id+":"+i, kk=id+":"+twi+":"+i, e=!!apEd[k], op=!!apOpen[kk]||e;
     const cls=Array.isArray(x.cl)?x.cl:[], ipf=apFullIp(tw,x);
+    const nWeak=cls.filter(c=>sigWeak(c.s)).length;
     const worst=cls.reduce((a,c)=>(c.s!=null&&c.s!==""&&!isNaN(c.s)&&(a===null||+c.s<a))?+c.s:a,null);
-    const pills=(x.pt?`<span class="pl p">🔌 porta ${att(x.pt)}</span>`:`<span class="pl w">🔌 sem porta</span>`)+`<span class="pl">👥 ${cls.length}</span>`+(ipf?`<span class="pl">🌐 ${att(ipf)}</span>`:`<span class="pl w">🌐 sem IP</span>`)+(worst!==null?`<div class="sm">pior sinal ${worst} dBm</div>`:"");
-    let h=`<div class="apc${op?" open":""}"><div class="aph" data-a="apx" data-i="${i}"><div class="apn"><small>${lab||"&nbsp;"}</small><b>${att(v||"?")}</b></div><div class="mid">${pills}</div><div class="apr"><span>${op?"▲":"▼"}</span><button data-a="apedit" data-i="${i}">${e?"OK":"✏️"}</button></div></div>`;
+    const pills=(x.pt?`<span class="pl p">🔌 porta ${att(x.pt)}</span>`:`<span class="pl w">🔌 sem porta</span>`)+`<span class="pl">👥 ${cls.length}</span>`+(ipf?`<span class="pl">🌐 ${att(ipf)}</span>`:`<span class="pl w">🌐 sem IP</span>`)+(nWeak?`<span class="pl bad">⚠ ${nWeak} fraco${nWeak===1?"":"s"}</span>`:"");
+    const edb=(op&&!RO)?`<button data-a="apedit" data-i="${i}" class="edp${e?" on":""}">${e?"OK":"✏️ Editar"}</button>`:"", smL=worst!==null?`<div class="sm">pior sinal ${worst} dBm</div>`:"";
+    let h=`<div class="apc${op?" open":""}"><div class="aph" data-a="apx" data-i="${i}"><div class="apn"><small>${lab||"&nbsp;"}</small><b>${att(v||"?")}</b></div><div class="mid">${pills}${edb}${smL}</div><div class="apr"><span>${op?"▲":"▼"}</span></div></div>`;
     if(e){
       const opts=PORTS.concat(x.pt&&PORTS.indexOf(x.pt)<0?[x.pt]:[]).map(p=>`<option value="${att(p)}"${p===(x.pt||"")?" selected":""}>${p?att(p):"— sem porta —"}</option>`).join("");
       h+=`<div class="ed"><div class="l">Número do AP</div><input data-a="apf" data-i="${i}" data-pre="${lab?1:0}" value="${att(v)}" maxlength="12" placeholder="nº" enterkeyhint="done">
@@ -1817,8 +1906,8 @@ function specialSheet(it,gm){
         <div class="bt"><button data-a="apedit" data-i="${i}" class="g">OK</button><button data-a="apdel" data-i="${i}" class="r">Apagar AP</button></div></div>`;
     }
     if(op){
-      const all=!!apAll[kk], shown=all?cls:cls.slice(0,6);
-      h+=`<div class="cls">${cls.length?shown.map((c,j)=>{ const si=sigInfo(c.s); return `<div class="cr" data-a="clrow" data-i="${i}" data-j="${j}"><div class="n">${att(c.n)}${c.ip?`<small>${att(c.ip)}</small>`:""}</div><div class="sg" style="color:${si.c}">${si.n?sigBars(si.n,si.c):""}${c.s!=null&&c.s!==""?att(c.s)+" dBm":""}</div></div>`; }).join(""):`<div class="none">Nenhum cliente cadastrado neste AP.</div>`}${cls.length>6?`<button data-a="apall" data-i="${i}" class="more">${all?"mostrar menos ▴":`+ ${cls.length-6} cliente${cls.length-6===1?"":"s"} · ver todos ▾`}</button>`:""}</div>`;
+      const q0=String(apQ[kk]||"");
+      h+=`<div class="cls">${x.ut?`<div class="upd">🕒 Lista atualizada em ${apTs(x.ut)}</div>`:""}${cls.length>1?`<div class="chips"><b>Ordenar:</b>${[["name","Nome"],["sig","Pior sinal"],["ip","IP"]].map(z=>`<button data-a="apsort" data-k="${z[0]}" class="${apSortK===z[0]?"on":""}">${z[1]}</button>`).join("")}</div>`:""}<div class="aplist" data-i="${i}">${apListH(id,twi,i)}</div>${(cls.length>6||q0)?`<div class="srch"><input class="apq" data-i="${i}" type="text" value="${att(q0)}" placeholder="🔍 Buscar nome ou IP" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" data-a="apqx" data-i="${i}" title="Limpar a busca" style="${q0?"":"display:none"}">✕</button></div>`:""}</div>`;
       if(!RO){
         if(clForm&&clForm.id===id&&clForm.tw===twi&&clForm.i===i){ const c=clForm.j!=null?cls[clForm.j]||{}:{};
           h+=`<div class="clf"><div class="l">Nome do cliente</div><input id="clN" value="${att(c.n||"")}" maxlength="60" placeholder="Nome">
@@ -1847,7 +1936,7 @@ function specialSheet(it,gm){
     <div class="twrow">${chips}</div>${ipBox}
     <div class="mt-3 text-sm font-bold text-slate-800">📡 Antenas (AP) desta torre</div>
     <div>${rows}</div>
-    <div class="mt-1 text-xs text-slate-500">Toque no AP para ver os clientes. O <b>✏️</b> muda número, IP e porta. Cada torre tem a sua lista.</div>
+    <div class="mt-1 text-xs text-slate-500">Toque no AP para ver os clientes (só um fica aberto). Com o AP aberto, o <b>✏️ Editar</b> aparece ao lado do IP e muda número, IP e porta. Cada torre tem a sua lista.</div>
     <div class="fibdiv"><b>🧵 Rede de fibra</b></div>
     <div class="mt-3 text-sm font-bold text-slate-800">🟢 PON (saídas) desta torre</div>
     <div class="apg p2">${ponRows}</div>
@@ -1929,7 +2018,7 @@ function drawSheet(){
 body.addEventListener("click",e=>{
   const b=e.target.closest("[data-a]"); if(!b) return;
   const it=byId[currentId]; if(!it) return; const a=b.dataset.a, cl=clientsOf(it.id);
-  if(RO&&!["close","gotobox","fview","hall","arminfo","twsel","apx","apall"].includes(a)) return;
+  if(RO&&!["close","gotobox","fview","hall","arminfo","twsel","apx","apall","apsort","apqx"].includes(a)) return;
   if(a==="close") return closeSheet();
   if(a==="add") return addClient();
   if(a==="pmark"){ portMark=!portMark; drawSheet(); return; }
@@ -1996,8 +2085,12 @@ body.addEventListener("click",e=>{
     ar.cards.push({s:String(+sv),t,p:Array.from({length:(CARD_T[t]||CARD_T.CTRL)[1]},()=>({t:""}))});
     ar.cards.sort((x,y)=>(isD(x.t)-isD(y.t))||(+x.s-+y.s)); save(); drawSheet(); return; }
   if(a==="movehere"){ setEdit(true); toast("Arraste o ponto para o novo lugar."); return; }
-  if(a==="apadd"){ const {t,i:tw}=armTower(it.id); t.aps.push({n:"AP "+(t.aps.length+1),cl:[]}); apEd[it.id+":"+(t.aps.length-1)]=true; apOpen[it.id+":"+tw+":"+(t.aps.length-1)]=true; save(); drawSheet(); return; }
-  if(a==="apx"){ const {i:tw}=armTower(it.id), k=it.id+":"+tw+":"+b.dataset.i; if(apOpen[k]) delete apOpen[k]; else apOpen[k]=true; clForm=null; clPaste=null; drawSheet(); return; }
+  if(a==="apadd"){ const {t,i:tw}=armTower(it.id); Object.keys(apOpen).forEach(q=>{ if(q.indexOf(it.id+":")===0) delete apOpen[q]; }); t.aps.push({n:"AP "+(t.aps.length+1),cl:[]}); apEd[it.id+":"+(t.aps.length-1)]=true; apOpen[it.id+":"+tw+":"+(t.aps.length-1)]=true; save(); drawSheet(); return; }
+  if(a==="apx"){ const {i:tw}=armTower(it.id), k=it.id+":"+tw+":"+b.dataset.i, was=!!apOpen[k]||!!apEd[it.id+":"+b.dataset.i];
+    [apOpen,apQ].forEach(o=>Object.keys(o).forEach(q=>{ if(q.indexOf(it.id+":")===0) delete o[q]; })); Object.keys(apEd).forEach(q=>{ if(q.indexOf(it.id+":")===0) delete apEd[q]; });
+    if(!was) apOpen[k]=true; clForm=null; clPaste=null; drawSheet(); if(!was) apScroll(b.dataset.i); return; }
+  if(a==="apsort"){ apSortK=b.dataset.k; drawSheet(); return; }
+  if(a==="apqx"){ const {i:tw}=armTower(it.id), i=b.dataset.i; delete apQ[it.id+":"+tw+":"+i]; const f=document.querySelector('#sheetBody input.apq[data-i="'+i+'"]'); if(f){ f.value=""; f.focus(); } apSearchUpd(it.id,tw,i); return; }
   if(a==="apall"){ const {i:tw}=armTower(it.id), k=it.id+":"+tw+":"+b.dataset.i; apAll[k]=!apAll[k]; drawSheet(); return; }
   if(a==="apedit"){ const k=it.id+":"+b.dataset.i; if(apEd[k]) delete apEd[k]; else { apEd[k]=true; apOpen[it.id+":"+(armTw[it.id]|0)+":"+b.dataset.i]=true; } drawSheet(); if(apEd[k]){ const f=document.querySelector('#sheetBody input[data-a="apf"][data-i="'+b.dataset.i+'"]'); if(f){ f.focus(); try{ f.select(); }catch(_){} } } return; }
   if(a==="arminfo"){ armInfoOpen[it.id]=!armInfoOpen[it.id]; drawSheet(); return; }
@@ -2010,16 +2103,16 @@ body.addEventListener("click",e=>{
   if(a==="clrep"||a==="clupd"){ if(!clPaste||!clPaste.rows) return; const {t}=armTower(it.id), x=t.aps[clPaste.i]; if(!x) return; const rows=clPaste.rows;
     if(a==="clrep"){ x.cl=rows.map(c=>({n:c.n,s:c.s,ip:c.ip})); }
     else { x.cl=Array.isArray(x.cl)?x.cl:[]; rows.forEach(c=>{ const ex=x.cl.find(y=>(c.ip&&y.ip===c.ip)||(!c.ip&&y.n&&y.n.toLowerCase()===c.n.toLowerCase())); if(ex){ if(c.s!==null) ex.s=c.s; if(c.ip&&!ex.ip) ex.ip=c.ip; } else x.cl.push({n:c.n,s:c.s,ip:c.ip}); }); }
-    clPaste=null; save(); drawSheet(); toast("✔ Lista de clientes atualizada"); return; }
+    x.ut=Date.now(); clPaste=null; save(); drawSheet(); toast("✔ Lista de clientes atualizada"); return; }
   if(a==="clok"||a==="clrm"){ if(!clForm) return; const {t}=armTower(it.id), x=t.aps[clForm.i]; if(!x) return; x.cl=Array.isArray(x.cl)?x.cl:[];
-    if(a==="clrm"){ if(clForm.j!=null) x.cl.splice(clForm.j,1); clForm=null; save(); drawSheet(); return; }
+    if(a==="clrm"){ if(clForm.j!=null) x.cl.splice(clForm.j,1); x.ut=Date.now(); clForm=null; save(); drawSheet(); return; }
     const g=k=>(document.getElementById(k).value||"").trim(), n=g("clN"); let sg=g("clS").replace(",","."), ip=g("clIp");
     if(!n){ toast("Escreva o nome do cliente."); return; }
     let sv=null; if(sg!==""){ sv=Number(sg); if(isNaN(sv)){ toast("Sinal: só número (ex.: -64)."); return; } if(sv>0) sv=-sv; sv=Math.round(sv); }
     if(/^\d{1,3}$/.test(ip)&&t.ip) ip=t.ip+"."+ip;
     if(ip&&!IPV4.test(ip)){ toast("IP do cliente: 4 números separados por ponto (ex.: 10.233.163.32)."); return; }
     const o={n:n,s:sv,ip:ip}; if(clForm.j==null) x.cl.push(o); else x.cl[clForm.j]=o;
-    clForm=null; save(); drawSheet(); return; }
+    x.ut=Date.now(); clForm=null; save(); drawSheet(); return; }
   if(a==="ponadd"){ const {t}=armTower(it.id); t.pons.push({n:"PON "+(t.pons.length+1)}); save(); drawSheet(); return; }
   if(a==="pondel"){ const {t}=armTower(it.id), i=+b.dataset.i; if(t.pons[i]&&confirm(`Apagar a ${t.pons[i].n||"PON"}?`)){ t.pons.splice(i,1); save(); drawSheet(); } return; }
   if(a==="twsel"){ apEd={}; clForm=null; clPaste=null; const ar=armData(it.id), i=+b.dataset.i; if(RO){ armTw[it.id]=i; armEd[it.id]=false; drawSheet(); return; } if(i===(armTw[it.id]|0)&&!armEd[it.id]){ armEd[it.id]=true; } else { armTw[it.id]=i; armEd[it.id]=false; } drawSheet(); return; }
@@ -2079,7 +2172,8 @@ body.addEventListener("input",e=>{
   const it=byId[currentId]; if(!it||!HEX.test(e.target.value)) return;
   state.plan[it.id]={on:true,color:e.target.value}; refreshMarker(it.id);
 });
-body.addEventListener("keydown",e=>{ if(e.key==="Enter" && e.target.id==="newClient"){ e.preventDefault(); addClient(); } });
+body.addEventListener("keydown",e=>{ if(e.key==="Enter" && e.target.id==="newClient"){ e.preventDefault(); addClient(); } if(e.key==="Enter" && e.target.classList && e.target.classList.contains("apq")){ e.preventDefault(); e.target.blur(); } });
+body.addEventListener("input",e=>{ const t=e.target; if(!t||!t.classList||!t.classList.contains("apq")) return; const it=byId[currentId]; if(!it) return; const {i:tw}=armTower(it.id), i=t.dataset.i; apQ[it.id+":"+tw+":"+i]=t.value; apSearchUpd(it.id,tw,i); });
 const cliModal=document.getElementById("cliModal"), cliName=document.getElementById("cliName"), cliPort=document.getElementById("cliPort");
 let cliCtx=null;
 function openCli(it,i,port){
@@ -2848,7 +2942,7 @@ function hdrSafe(hex){            // texto da barra é branco: escurece cores mu
   return "#"+[r,g,b].map(v=>v.toString(16).padStart(2,"0")).join("");
 }
 /* Cores de Personalizar (barra de cima e vagas): ficam só NESTE aparelho; não vão para a nuvem */
-let look={hdr:"",bg:"",tx:"",cf:"",co:"",cw:"",cc:"",cy:"",cr:""};
+let look={hdr:"",bg:"",tx:"",cf:"",co:"",cw:"",cc:"",cy:"",cr:"",ns:""};
 const LOOKKEY={full:"cf",ok:"co",warn:"cw",ceo:"cc"};
 try{ const j=localStorage.getItem("ftth_look");
   if(j) look=Object.assign(look,JSON.parse(j));
@@ -2905,7 +2999,9 @@ function accentOf(){
   }
   return c;
 }
+function applyNs(){ const n=look.ns==="1"?1:0; document.body.classList.toggle("ns",!!n); if(n!==NS){ NS=n; try{ render(); }catch(e){} } }
 function applyHdr(){
+  document.body.classList.toggle("ns",look.ns==="1");
   document.documentElement.style.setProperty("--ac",accentOf());
   const c=hdrSafe(look.hdr), h=document.getElementById("hdr");
   if(h) h.style.background=c?c+"f7":"";
@@ -2919,7 +3015,10 @@ function drawPer(){
   const cur=look.hdr||"";
   const S={}; S.hdr=`<div><div class="flex flex-wrap gap-2 items-center">${HDR_COLORS.map(c=>`<button data-hc="${c}" class="sw ${cur===c?"on":""}" style="background:${c||"#0056b3"}" title="${c||"Padrão (azul Ultranet)"}"></button>`).join("")}
     <label class="flex items-center gap-1 text-xs ml-1">Outra: <input id="perColor" type="color" value="${hdrSafe(cur)||"#0056b3"}" class="w-9 h-7 p-0 border-0 bg-transparent"></label></div>
-    <p class="text-xs opacity-70 mt-1">A primeira bolinha é a cor padrão. Cores muito claras são escurecidas para o texto branco continuar legível. <b>Vale só neste aparelho.</b></p></div>`;
+    <p class="text-xs opacity-70 mt-1">A primeira bolinha é a cor padrão. Cores muito claras são escurecidas para o texto branco continuar legível. <b>Vale só neste aparelho.</b></p>
+    <div class="mt-4 pt-3 border-t border-slate-200"><div class="text-sm font-bold mb-1">Estilo da tela inicial</div>
+    <div class="flex gap-2"><button type="button" data-ns="" class="cchip flex-1 ${look.ns==="1"?"":"on"}">Clássico</button><button type="button" data-ns="1" class="cchip flex-1 ${look.ns==="1"?"on":""}">Novo</button></div>
+    <p class="text-xs opacity-70 mt-1"><b>Clássico</b> é como sempre foi. <b>Novo</b> deixa as etiquetas das caixas, o painel do olho 👁 e a barra de baixo mais leves. As informações e os botões são os mesmos. <b>Vale só neste aparelho.</b></p></div></div>`;
   const E=perEff(), sb=E.bg||"", sx=E.tx||"";
   S.slot=`<div>${cityChips()}
     <div class="text-xs mb-1">Cor do fundo:</div><div class="flex flex-wrap gap-2 items-center">${SLOT_BG.map(c=>`<button data-sb="${c}" class="sw ${sb===c?"on":""}" style="background:${c||"#10b981"}" title="${c||"Padrão (verde)"}"></button>`).join("")}
@@ -2978,6 +3077,7 @@ perBody.addEventListener("click",e=>{
   if(b.dataset.rg){ const x=byId[b.dataset.rg]; if(x){ closePer(); if(region!=="all"&&x.region!==region){ region=x.region; drawTabs(); render(); } map.setView([x.lat,x.lng],18); openSheet(x.id); } return; }
   if(b.dataset.pc){ perCity=b.dataset.pc; perPreview(); drawPer(); return; }
   if(b.dataset.cs){ perSet(LOOKKEY[b.dataset.cs],""); drawPer(); return; }
+  if(b.dataset.ns!==undefined){ look.ns=b.dataset.ns; lookSave(); applyNs(); drawPer(); return; }
   if(b.dataset.hc!==undefined){ look.hdr=b.dataset.hc; lookSave(); applyHdr(); drawPer(); return; }
   if(b.dataset.sb!==undefined){ perSet("bg",b.dataset.sb); drawPer(); return; }
   if(b.dataset.sx!==undefined){ perSet("tx",b.dataset.sx); drawPer(); return; }
@@ -3903,7 +4003,7 @@ document.getElementById("rowTheme").onkeydown=e=>{ if(e.key==="Enter"||e.key==="
 applyTheme();
 
 /* Conta só para visualizar: campos da ficha ficam desligados */
-new MutationObserver(()=>{ if(RO) document.querySelectorAll("#sheetBody input,#sheetBody select,#sheetBody textarea").forEach(e=>{ e.disabled=true; }); }).observe(document.getElementById("sheetBody"),{childList:true,subtree:true});
+new MutationObserver(()=>{ if(RO) document.querySelectorAll("#sheetBody input:not(.apq),#sheetBody select,#sheetBody textarea").forEach(e=>{ e.disabled=true; }); }).observe(document.getElementById("sheetBody"),{childList:true,subtree:true});
 
 /* ======================= VERSÃO / MODO TESTE ======================= */
 /* ======================= LEITOR (QR Code Pix / código de barras) + CONTRATO ======================= */
