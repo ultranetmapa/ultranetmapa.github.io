@@ -513,12 +513,112 @@
   body.ns #fibraPanel .bub.on{border-color:var(--ac,#0056b3);background:color-mix(in srgb,var(--ac,#0056b3) 12%,#fff);color:var(--ac,#0056b3)}
   html.dark body.ns #fibraPanel .bub.on{border-color:var(--ac,#2f8fe8);background:color-mix(in srgb,var(--ac,#2f8fe8) 20%,#161616);color:var(--ac,#2f8fe8)}
   body.ns #fibraPanel .bub.on::after{content:"✓";margin-left:auto;font-weight:800;font-size:13px}
-  body.ns #hdr{box-shadow:0 8px 24px rgba(0,0,0,.28)}
-  body.ns #hdr:not(:has(#results:not(.hidden))){border-radius:0 0 20px 20px}
-  body.ns .hb{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.38)}
-  body.ns #cityBtn{background:rgba(255,255,255,.22)}
-  body.ns #stats{color:#fff;border-radius:16px;padding:8px 13px;background:rgba(15,23,42,.9)!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-weight:700;border:1px solid rgba(255,255,255,.14);box-shadow:0 4px 14px rgba(0,0,0,.4)}
-  body.ns .leaflet-bar,body.ns .leaflet-control-layers{border-radius:14px!important;border:0!important;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.35)!important}
+  /* barra de cima flutuante (vidro), igual à imagem aprovada */
+  body.ns{--gl:rgba(255,255,255,.88);--glb:rgba(15,23,42,.10);--gtx:#0f172a}
+  html.dark body.ns{--gl:rgba(12,12,14,.74);--glb:rgba(255,255,255,.13);--gtx:#f1f5f9}
+  body.ns #hdr{background:transparent!important;box-shadow:none;pointer-events:none}
+  html.dark body.ns #hdr{background:transparent!important}
+  body.ns #hdr :is(button,input,.hs,#results,#hlChip,#testBanner){pointer-events:auto}
+  body.ns #hdr .hb,html.dark body.ns #hdr .hb{height:40px;min-width:40px;background:var(--gl);border:1px solid var(--glb);color:var(--gtx);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 3px 12px rgba(0,0,0,.28)}
+  body.ns #hdr #btnInfo.on,html.dark body.ns #hdr #btnInfo.on{background:var(--gl);color:var(--gtx);border:2px solid var(--ac,#0056b3);box-shadow:0 0 0 2px color-mix(in srgb,var(--ac,#0056b3) 22%,transparent),0 3px 12px rgba(0,0,0,.28)}
+  body.ns #hdr input#search,html.dark body.ns #hdr input#search{height:40px;background:var(--gl)!important;border:1px solid var(--glb)!important;color:var(--gtx)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 3px 12px rgba(0,0,0,.28)}
+  body.ns #hdr input#search::placeholder{color:#8b93a1}
+  body.ns .hs svg{top:11px;color:#8b93a1}
+  html.dark body.ns .hs svg{color:#8b8f99}
+  body.ns #cityBtn,html.dark body.ns #cityBtn{height:36px;background:var(--gl);border:1px solid var(--glb);color:var(--ac,#0056b3);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 3px 12px rgba(0,0,0,.28)}
+  html.dark body.ns #cityBtn{color:#6aaeff}
+  body.ns #btnScanTop{width:38px;height:38px;border-radius:12px;margin-top:-4px;margin-right:-4px;opacity:1;background:var(--gl);border:1px solid var(--glb);color:var(--gtx);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 3px 12px rgba(0,0,0,.28)}
+  body.ns #stats{color:var(--gtx);max-width:calc(100% - 84px);border-radius:18px;padding:9px 12px;background:var(--gl)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-weight:700;font-size:10.5px;line-height:1.35;border:1px solid var(--glb);box-shadow:0 4px 14px rgba(0,0,0,.35)}
+  html:not(.dark) body.ns #stats span[style]{filter:brightness(.72) saturate(1.3)}
+  body.ns #btnGps{box-shadow:0 4px 14px rgba(0,0,0,.4)}
+  body.ns .leaflet-bar,body.ns .leaflet-control-layers{border-radius:16px!important;border:1px solid var(--glb)!important;overflow:hidden;background:var(--gl)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 4px 14px rgba(0,0,0,.35)!important}
+  body.ns .leaflet-bar a,html.dark body.ns .leaflet-bar a{background:transparent!important;color:var(--gtx)!important;border-color:var(--glb)!important}
+  /* ===== v3.75: visual novo das telas aprovadas (só aparência; as funções são as mesmas) ===== */
+  /* Recolhidos: lista só com nomes */
+  #recPanel .rcsum{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;font-size:13.5px;color:#64748b;border-bottom:1px solid #e2e8f0}
+  #recPanel .rcsum b{color:#ea580c;font-weight:800}
+  html.dark #recPanel .rcsum{color:#a1a1aa;border-color:#222}
+  #recPanel>div:first-child{border-color:#e2e8f0!important}
+  #recPanel>div:first-child>b{font-size:21px;font-weight:800}
+  #recList{padding:0!important}
+  #recList>*+*{margin-top:0!important}
+  #recList .rc{position:relative;border:0;border-bottom:1px solid #e2e8f0;border-radius:0;padding:14px 14px 14px 20px;background:transparent;box-shadow:none}
+  #recList .rc::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:5px;border-radius:0 5px 5px 0;background:var(--pf,#94a3b8)}
+  #recList .rc.rco{background:#f8fafc}
+  #recList .rc.rcok{box-shadow:inset 0 0 0 2px rgba(16,185,129,.35)}
+  #recList .rch{display:flex;align-items:center;gap:10px;cursor:pointer}
+  #recList .rcn2{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16.5px;font-weight:800}
+  #recList .rco .rcn2{white-space:normal}
+  #recList .rcp{flex:none;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:800;background:var(--pb);color:var(--pf)}
+  #recList .rcv{flex:none;font-style:normal;color:#94a3b8;font-size:13px}
+  #recList .rcmk{display:inline-block;margin-top:8px;border-radius:999px;padding:3px 11px;font-size:13px;font-weight:800;background:var(--pb,#e2e8f0);color:var(--pf)}
+  #recList .rc .rcmk{background:color-mix(in srgb,var(--pf) 14%,transparent)}
+  #recList .rcs{font-size:14.5px;margin-top:6px}
+  #recList .rcb{border-radius:12px;padding:10px 14px;font-size:14.5px;font-weight:700;background:#fff;border:1.5px solid #e2e8f0;color:#0f172a}
+  #recList .rcb.on{background:color-mix(in srgb,#2563eb 12%,#fff);border-color:#2563eb;color:#1d4ed8}
+  #recList .rcb.on::before{content:"✔ "}
+  #recList .rca{justify-content:flex-start;gap:4px;margin-top:10px}
+  #recList .rcx{height:auto;min-width:0;border:0;background:none;color:#64748b;font-size:14.5px;font-weight:700;padding:8px 10px}
+  #recList .rcx.re{color:#2563eb}
+  #recAdd{border-radius:16px;height:52px;font-size:17px!important;background:#1d4ed8;color:#fff}
+  #recFoot .scb{border-radius:14px;height:46px}
+  html.dark #recPanel>div:first-child{border-color:#222!important}
+  html.dark #recList .rc{background:transparent;border-color:#222;color:#f5f5f5}
+  html.dark #recList .rc.rco{background:#141416}
+  html.dark #recList .rcp{background:color-mix(in srgb,var(--pf) 20%,#101012);color:color-mix(in srgb,var(--pf) 45%,#fff)}
+  html.dark #recList .rc .rcmk{background:color-mix(in srgb,var(--pf) 22%,#101012);color:color-mix(in srgb,var(--pf) 45%,#fff)}
+  html.dark #recList .rcb{background:#101012;border-color:#2e2e32;color:#f5f5f5}
+  html.dark #recList .rcb.on{background:color-mix(in srgb,#3b82f6 22%,#101012);border-color:#3b82f6;color:#93c5fd}
+  html.dark #recList .rcx{background:none;border:0;color:#9ca3af}
+  html.dark #recList .rcx.re{color:#8ab4ff}
+  /* Configurações em lista */
+  #menuBox h2{font-size:24px;font-weight:800}
+  #menuBox .msec{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:#64748b;margin-top:6px}
+  #menuBox .mgrp{gap:0;border:1px solid #e2e8f0;border-radius:18px;overflow:hidden;background:#f8fafc}
+  #menuBox .mgrp .pbtn{background:transparent;color:#0f172a;border-radius:0;height:58px;font-size:16px;font-weight:700;border-bottom:1px solid #e2e8f0}
+  #menuBox .mgrp .pbtn:last-of-type{border-bottom:0}
+  #menuBox .mgrp .pbtn:active{background:rgba(100,116,139,.12);filter:none;transform:none}
+  #menuBox .pbl{display:flex;align-items:center;gap:14px;min-width:0}
+  #menuBox .mi{flex:none;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:19px;background:color-mix(in srgb,var(--t) 16%,transparent)}
+  #menuBox .mgrp .pbtn>span:last-child{color:#94a3b8;font-size:22px;font-weight:600}
+  #menuBox .trow{border-radius:18px}
+  html.dark #menuBox .msec{color:#a1a1aa}
+  html.dark #menuBox .mgrp{background:#0e0e10;border-color:#26262a}
+  html.dark #menuBox .mgrp .pbtn{color:#f4f4f5;border-color:#26262a;background:transparent}
+  html.dark #menuBox .mi{background:color-mix(in srgb,var(--t) 22%,#0e0e10)}
+  /* Ficha da caixa */
+  #spTitle{font-size:28px!important;line-height:1.1}
+  #sheetBody .stc{margin-top:12px;border:1px solid #e2e8f0;border-radius:18px;padding:14px 16px;background:#f8fafc}
+  #sheetBody .stt{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+  #sheetBody .stn{font-size:38px;font-weight:800;line-height:1;color:#0f172a}
+  #sheetBody .ptt{color:#0f172a}
+  #sheetBody .stm{font-size:17px;font-weight:700;color:#64748b}
+  #sheetBody .stp{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:6px 13px;font-size:15px;font-weight:800;color:var(--sk);background:color-mix(in srgb,var(--sk) 15%,transparent)}
+  #sheetBody .sgs{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;margin-top:12px}
+  #sheetBody .stsg{display:block;height:9px;border-radius:5px;background:#e2e8f0}
+  #sheetBody .stsg.on{background:var(--sc)}
+  #sheetBody .stf{display:flex;justify-content:space-between;margin-top:8px;font-size:14px;color:#64748b}
+  #sheetBody .vrow{display:flex;align-items:center;gap:8px;margin-top:14px}
+  #sheetBody .vrow .tg span{min-height:36px;padding:4px 13px;font-size:14px}
+  #sheetBody .vrow button[data-a=vlopen]{font-size:15px;padding:8px 16px;border-radius:999px}
+  #sheetBody .prow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}
+  #sheetBody .ptt{font-size:20px;font-weight:800}
+  #sheetBody .ptt small{font-size:14px;font-weight:500;color:#64748b;margin-left:8px}
+  #sheetBody .prow .pb{min-height:40px;padding:6px 14px;font-size:14px;border-radius:14px}
+  #sheetBody .phint{font-size:12.5px;color:#64748b;margin-top:8px}
+  #sheetBody .slot{border-radius:14px;min-height:62px;padding:8px 10px}
+  #sheetBody .slot .pn{font-size:15px;font-weight:700}
+  #sheetBody .slot .nm{font-size:14px;margin-top:6px}
+  #sheetBody .ruar .rounded-lg{border-radius:14px}
+  #sheetBody .lgbx{border-radius:18px;background:#f8fafc;border-color:#e2e8f0;padding:12px 14px}
+  #sheetBody .lgbx .text-indigo-900,#sheetBody .lgbx .text-indigo-700{color:inherit}
+  #sheetBody .lkc{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+  #sheetBody .lkc>div{border-radius:12px;padding:6px 2px;background:transparent;border:1px solid #e2e8f0}
+  html.dark #sheetBody .stc,html.dark #sheetBody .lgbx{background:#0e0e10;border-color:#26262a}
+  html.dark #sheetBody .stsg:not(.on){background:#26262a}
+  html.dark #sheetBody .stn,html.dark #sheetBody .ptt{color:#f4f4f5}
+  html.dark #sheetBody .stm,html.dark #sheetBody .stf,html.dark #sheetBody .ptt small,html.dark #sheetBody .phint{color:#a1a1aa}
+  html.dark #sheetBody .lkc>div{border-color:#2e2e32;background:#0b0b0d}
 </style>
 
 <style id="v347">
@@ -624,7 +724,7 @@
 <div id="recModal" class="hidden fixed inset-0 z-[1300] flex justify-center">
   <div id="recPanel">
     <div class="flex items-center gap-2 px-3 py-2 border-b border-slate-200" style="padding-top:calc(env(safe-area-inset-top) + 8px)"><button id="recClose" type="button" class="text-2xl px-2 leading-none" aria-label="Fechar">✕</button><b class="flex-1 min-w-0 truncate">📦 Recolhidos</b><button id="recGear" type="button" class="hidden" aria-label="Opções de marcar" title="Opções de marcar">⚙</button><button id="recBack" type="button" class="volta">‹ Voltar</button></div>
-    <div id="recList" class="flex-1 overflow-y-auto px-3 py-2 space-y-2"></div>
+    <div id="recCnt" class="rcsum"></div><div id="recList" class="flex-1 overflow-y-auto px-3 py-2 space-y-2"></div>
     <div id="recAddBar" class="hidden px-3 pt-2"><button id="recAdd" type="button" class="scbig" style="width:100%;font-size:15px">＋ Adicionar</button></div>
     <div id="recFoot" class="hidden px-3 py-2 border-t border-slate-200 flex gap-2" style="padding-bottom:calc(env(safe-area-inset-bottom) + 8px)"><button id="recResendAll" type="button" class="scb flex-1" style="font-size:12.5px">↻ Reenviar pendentes</button><button id="recClean" type="button" class="scb flex-1" style="font-size:12.5px">🧹 Limpar lista</button></div>
   </div>
@@ -779,24 +879,26 @@
     <p class="msec">Aparência</p>
     <div id="rowTheme" class="trow" role="button" tabindex="0"><span class="tic" id="themeIc">🌙</span><div class="flex-1 min-w-0"><b>Modo escuro</b><small id="themeSub"></small></div><button id="swTheme" type="button" role="switch" aria-label="Modo escuro" class="swt"></button></div>
     <p class="msec">Ferramentas</p>
-    <div class="grid gap-2">
-      <button id="btnScan" type="button" class="pbtn"><span>📷 Ler QR Code / código de barras</span><span>›</span></button>
-      <button id="btnRec" type="button" class="pbtn" hidden><span>📦 Recolhidos</span><span id="recBadge" class="hidden" style="background:#ef4444;color:#fff;border-radius:99px;font-size:11px;font-weight:800;padding:1px 9px"></span></button>
-      <button id="btnSpeed" type="button" class="pbtn"><span>⚡ Ir para o Speedtest</span><span>↗</span></button>
-      <button id="btnCtr" type="button" class="pbtn"><span>💲 Configurações do contrato</span><span id="ctrSub" class="font-bold opacity-90">›</span></button>
+    <div class="grid gap-2 mgrp">
+      <button id="btnScan" type="button" class="pbtn"><span class="pbl"><i class="mi" style="--t:#3b82f6">📷</i>Ler QR Code / código de barras</span><span>›</span></button>
+      <button id="btnRec" type="button" class="pbtn" hidden><span class="pbl"><i class="mi" style="--t:#10b981">📦</i>Recolhidos</span><span id="recBadge" class="hidden" style="background:#ef4444;color:#fff;border-radius:99px;font-size:11px;font-weight:800;padding:1px 9px"></span></button>
+      <button id="btnSpeed" type="button" class="pbtn"><span class="pbl"><i class="mi" style="--t:#f59e0b">⚡</i>Ir para o Speedtest</span><span>↗</span></button>
+      <button id="btnCtr" type="button" class="pbtn"><span class="pbl"><i class="mi" style="--t:#16a34a">💲</i>Configurações do contrato</span><span id="ctrSub" class="font-bold opacity-90">›</span></button>
     </div>
     <p class="msec">Personalizar</p>
-    <div class="grid gap-2">
-      <button data-per="cid" class="pbtn"><span>🏙 Cidades</span><span>›</span></button>
-      <button data-per="rur" class="pbtn"><span>📶 Rede (zona rural e armário)</span><span>›</span></button>
-      <button data-per="cx" class="pbtn"><span>🗺 Cores das caixas no mapa</span><span>›</span></button>
-      <button id="rowConta" data-per="conta" class="pbtn" hidden><span>👤 Conta</span><span>›</span></button>
-      <button data-per="ceo" class="pbtn"><span>📡 Personalização CEO</span><span>›</span></button>
-      <button data-per="slot" class="pbtn"><span>🟩 Vagas ocupadas</span><span>›</span></button>
-      <button data-per="hdr" class="pbtn"><span>🎨 Cor da barra de cima</span><span>›</span></button>
+    <div class="grid gap-2 mgrp">
+      <button data-per="cid" class="pbtn"><span class="pbl"><i class="mi" style="--t:#8b5cf6">🏙</i>Cidades</span><span>›</span></button>
+      <button data-per="rur" class="pbtn"><span class="pbl"><i class="mi" style="--t:#f97316">📶</i>Rede (zona rural e armário)</span><span>›</span></button>
+      <button data-per="cx" class="pbtn"><span class="pbl"><i class="mi" style="--t:#3b82f6">🗺</i>Cores das caixas no mapa</span><span>›</span></button>
+      <button id="rowConta" data-per="conta" class="pbtn" hidden><span class="pbl"><i class="mi" style="--t:#8b5cf6">👤</i>Conta</span><span>›</span></button>
+      <button data-per="ceo" class="pbtn"><span class="pbl"><i class="mi" style="--t:#0ea5e9">📡</i>Personalização CEO</span><span>›</span></button>
+      <button data-per="slot" class="pbtn"><span class="pbl"><i class="mi" style="--t:#10b981">🟩</i>Vagas ocupadas</span><span>›</span></button>
+      <button data-per="hdr" class="pbtn"><span class="pbl"><i class="mi" style="--t:#a855f7">🎨</i>Cor da barra de cima</span><span>›</span></button>
     </div>
-    <button id="btnCabEd" class="pbtn"><span>🧵 Editar cabos de fibra</span><span>›</span></button>
-    <button id="btnRp" class="pbtn"><span>⚠ Rompimento</span><span>›</span></button>
+    <div class="grid gap-2 mgrp">
+    <button id="btnCabEd" class="pbtn"><span class="pbl"><i class="mi" style="--t:#f59e0b">🧵</i>Editar cabos de fibra</span><span>›</span></button>
+    <button id="btnRp" class="pbtn"><span class="pbl"><i class="mi" style="--t:#ef4444">⚠</i>Rompimento</span><span>›</span></button>
+    </div>
     <p class="text-xs font-semibold text-slate-500">Backup e arquivos</p>
     <div class="grid grid-cols-2 gap-2">
       <button id="btnExport" class="mbtn bg-emerald-600">⬇ Exportar backup</button>
@@ -943,7 +1045,7 @@
       <li><b>Print da planilha:</b> tire o print no computador, copie e aperte <b>Ctrl+V</b> na caixa (ou toque em <b>📁 Escolher imagem</b>). O app lê <b>nome</b> e <b>endereço</b> e, se tiver, a data e o valor, que entram como aviso (ex.: Desde 15/07/2026). <b>Confira a lista</b> e tire com ✕ o que estiver errado: a leitura da imagem pode errar uma letra ou um número.</li>
       <li><b>Células copiadas:</b> cole o texto copiado da planilha na mesma caixa (ou digite). Cada linha vira um cliente.</li>
       <li><b>Um por um:</b> escreva nome, endereço e, se quiser, um aviso ou descrição.</li>
-      <li>Em cada cliente da lista: <b>↻ Reenviar</b> o aviso, <b>✏ Editar</b> para corrigir e <b>🗑 Apagar</b>. Embaixo: <b>↻ Reenviar pendentes</b> e <b>🧹 Limpar lista</b>.</li>
+      <li>A lista mostra só o <b>nome</b> e a marca de cada cliente (a cor da barrinha ao lado acompanha a marca). <b>Toque no nome</b> para abrir: aparecem o endereço, quem enviou e marcou, as opções de marcar e, para a conta principal, <b>↻ Reenviar</b> o aviso, <b>✎ Editar</b> para corrigir e <b>🗑 Apagar</b>. Toque no nome de novo para fechar. Embaixo: <b>↻ Reenviar pendentes</b> e <b>🧹 Limpar lista</b>.</li>
     </ol></details>
     <details class="rounded-lg border border-slate-200 px-3 py-2"><summary class="font-bold text-slate-800 cursor-pointer">📍 Caixa mais próxima do cliente</summary><ul class="list-disc pl-5 space-y-1 mt-2">
       <li><b>Segure o dedo no mapa</b> (meio segundo), na casa do cliente. O 📍 aparece ali, o mapa dá zoom e as <b>2 caixas mais próximas com vaga</b> ficam maiores. A lista mostra a distância em linha reta e as vagas.</li>
@@ -1152,7 +1254,7 @@ function rebuildRegions(){            // nomes das cidades: padrão + renomeadas
   Object.keys(REGION_DEF).forEach(k=>{ REGIONS[k]=(state.cityNames&&state.cityNames[k])||REGION_DEF[k]; });
   (state.cityExtra||[]).forEach(c=>{ REGIONS[c.id]=c.name; });
 }
-const APP_VERSION = "3.74";
+const APP_VERSION = "3.75";
 /* Estilo da tela inicial: Clássico (padrão) ou Novo. Só muda o visual; fica salvo só neste aparelho. */
 var NS=0; try{ NS=(JSON.parse(localStorage.getItem("ftth_look")||"{}").ns==="1")?1:0; }catch(e){}
 try{ document.body.classList.toggle("ns",!!NS); }catch(e){}
@@ -1730,7 +1832,7 @@ function ceoNext(it){
   return {n, col:HEX.test(c||"")?c:(Q_FIBER[n-1]||"#94a3b8"), custom:HEX.test(c||"")};
 }
 function linkBlock(it){
-  const box = inner => `<div class="mt-3 rounded-lg bg-indigo-50 border border-indigo-200 px-3 py-2">${inner}</div>`;
+  const box = inner => `<div class="mt-3 rounded-lg bg-indigo-50 border border-indigo-200 px-3 py-2 lgbx">${inner}</div>`;
   if(it.type==="cto"){
     const man=state.links[it.id], ceo=byId[linkMap[it.id]];
     let h=`<div class="flex justify-between items-center mb-1"><span class="text-sm font-bold text-indigo-900">🔌 Ligação (CEO / Card / PON)</span><button data-a="link" class="text-xs rounded-md border border-indigo-300 text-indigo-700 px-2 py-1 font-semibold">✏ Editar</button></div>`;
@@ -1740,7 +1842,7 @@ function linkBlock(it){
     if(ceo){
       const p=parseCeo(ceo.desc);
       h+=`<div class="text-xs text-indigo-700 mb-1.5">Vem da <b>${esc(nameOf(ceo))}${p.fibra?" F"+p.fibra:""}</b> (pelo traçado da fibra) · <button data-a="gotoCeo" data-id="${ceo.id}" class="underline">ver no mapa</button></div>`;
-      const ch=chips(p,"Cor da CEO"); h+= ch ? `<div class="flex flex-wrap gap-1.5">${ch}</div>` : `<div class="text-xs text-slate-500">Essa CEO não tem Card/PON anotados no KML.</div>`;
+      const ch=chips(p,"Cor da CEO"); h+= ch ? `<div class="flex flex-wrap gap-1.5 lkc">${ch}</div>` : `<div class="text-xs text-slate-500">Essa CEO não tem Card/PON anotados no KML.</div>`;
       if(ceo.desc) h+=`<div class="text-xs text-slate-500 mt-1.5">${esc(ceo.desc)}</div>`;
     } else h+=`<div class="text-xs text-slate-500">CEO não identificada automaticamente. Use "editar" para anotar.</div>`;
     if(man) h+=`<div class="mt-1.5 text-sm text-indigo-900 border-t border-indigo-200 pt-1.5">✍ ${esc(man)}</div>`;
@@ -1969,8 +2071,9 @@ function drawSheet(){
   } else if(st){
     const free = forcedFull(it) ? 0 : Math.max(0,CAP-co);
     const T = {ok:[sdot("ok")+" Disponível","","","color:var(--c-ok,#059669)","background:var(--c-ok,#16a34a)"], warn:[sdot("warn")+" Atenção","","","color:var(--c-warn,#d97706)","background:var(--c-warn,#f59e0b)"], full:[sdot("full")+" LOTADA","","","color:var(--c-full,#dc2626)","background:var(--c-full,#dc2626)"]}[st];
-    h += `<div class="mt-2 flex items-center justify-between"><span class="font-bold inline-flex items-center gap-1.5 ${T[1]}" style="${T[3]}">${T[0]} — ${co}/${CAP} ocupadas</span><span class="text-xs text-slate-500">${free} livres</span></div>
-      <div class="h-2.5 rounded-full bg-slate-200 mt-1 overflow-hidden"><div class="h-full ${T[2]}" style="${T[4]};width:${st==="full"?100:Math.round(co/CAP*100)}%"></div></div>`;
+    const nOn = st==="full" ? CAP : Math.min(CAP,co);
+    h += `<div class="stc" style="--sk:${T[3].slice(6)};--sc:${T[4].slice(11)}"><div class="stt"><div><span class="stn">${co}</span><span class="stm"> / ${CAP} ocupadas</span></div><span class="stp">${T[0]}</span></div>
+      <div class="sgs">${Array.from({length:CAP},(_,k)=>`<i class="stsg${k<nOn?" on":""}"></i>`).join("")}</div><div class="stf"><span>${free} livres</span><span>${CAP} portas</span></div></div>`;
     if(st==="warn") h += `<div class="mt-1.5 text-sm font-semibold" style="color:var(--c-warn,#b45309)">⚠ Atenção marcada manualmente (manutenção preventiva).</div>`;
   }
   const descH = (it.desc && it.type!=="ceo") ? `<div class="mt-2 text-sm bg-amber-50 border border-amber-200 text-amber-900 rounded-lg px-3 py-2">📝 ${esc(it.desc)}</div>` : "";
@@ -1988,9 +2091,10 @@ function drawSheet(){
       ? `<span class="inline-flex items-center gap-1"><button data-a="vlopen" title="Trocar de VLAN" class="rounded-lg bg-[#0056b3] text-white px-2.5 py-1 text-xs font-bold">VLAN ${esc(cur)} ▾</button></span>`
       : `<button data-a="vlopen" class="rounded-lg border border-slate-300 text-slate-700 px-2.5 py-1 text-xs font-semibold">＋ VLAN</button>`;
     const vlpanel = vlOpen ? `<div class="mt-1.5 rounded-lg border border-slate-200 p-2 flex flex-col gap-1.5">${state.vlanList.map(v=>`<div class="flex gap-1 w-full">${vbtn(v)}${vpen(v)}${vdel(v)}</div>`).join("")}<div class="flex gap-2 w-full">${cur?`<button data-a="vlan" data-v="" class="rounded-lg border border-slate-300 text-slate-600 px-3 py-1.5 text-sm">Nenhuma</button>`:""}<button data-a="vlnew" class="flex-1 rounded-lg border border-slate-300 text-slate-700 px-3 py-1.5 text-sm">➕ Nova VLAN</button><button data-a="vlclose" class="rounded-lg border border-slate-300 text-slate-600 px-3 py-1.5 text-sm">Fechar</button></div></div>` : "";
-    h += `<div class="mt-3 flex items-start gap-2"><div class="min-w-0 flex-1 flex flex-col gap-2"><span class="text-sm font-semibold text-slate-700 leading-tight">Portas<span class="block text-xs font-normal text-slate-500">${ff?"lotada":c+"/"+CAP+" em uso"}</span></span><span>${vlcompact}</span></div>
-      <div class="shrink-0 grid grid-cols-2 gap-x-2.5 gap-y-2.5 justify-items-stretch"><button data-a="pmark" class="pb ${portMark?"on":""}" style="grid-column:1 / -1">${portMark?"✔ Marcando ocupadas":"☑ Marcar ocupadas"}</button><label class="tg r" title="Marcar caixa como lotada (sem listar clientes)"><input type="checkbox" data-a="force" ${forcedFull(it)?'checked':''}><span>${sdot("full")}Lotada</span></label><label class="tg y" title="Atenção: aviso de manutenção preventiva"><input type="checkbox" data-a="warnchk" ${forcedWarn(it)?'checked':''}><span>${sdot("warn")}Atenção</span></label></div></div>${vlpanel}
-      <div class="text-xs text-slate-500 mt-1">${portMark?"Toque nas portas ocupadas — não precisa do nome. Toque de novo para liberar.":"Toque numa porta livre para colocar o nome. ☑ Marcar ocupadas marca sem nome. Toque numa ocupada sem nome para liberar."}</div><div class="mt-1 grid grid-cols-4 gap-1.5">`;
+    h += `<div class="vrow"><span>${vlcompact}</span><span class="flex-1"></span><label class="tg r" title="Marcar caixa como lotada (sem listar clientes)"><input type="checkbox" data-a="force" ${forcedFull(it)?'checked':''}><span>${sdot("full")}Lotada</span></label><label class="tg y" title="Atenção: aviso de manutenção preventiva"><input type="checkbox" data-a="warnchk" ${forcedWarn(it)?'checked':''}><span>${sdot("warn")}Atenção</span></label></div>${vlpanel}
+      <div class="prow"><span class="ptt">Portas<small>${ff?"lotada":c+"/"+CAP+" em uso"}</small></span><button data-a="pmark" class="pb ${portMark?"on":""}">${portMark?"✔ Marcando ocupadas":"☑ Marcar ocupadas"}</button></div>
+      <div class="phint">${portMark?"Toque nas portas ocupadas — não precisa do nome. Toque de novo para liberar.":"Toque numa porta livre para colocar o nome. ☑ Marcar ocupadas marca sem nome. Toque numa ocupada sem nome para liberar."}</div>`;
+    h += `<div class="mt-1 grid grid-cols-4 gap-1.5">`;
     for(let pn=1;pn<=CAP;pn++){
       const i=bySlot[pn];
       if(i!==undefined){
@@ -2006,7 +2110,7 @@ function drawSheet(){
     if(extra.length) h += `<div class="mt-2 text-xs text-slate-500">Sem porta definida (toque para escolher a porta):<div class="mt-1 flex flex-wrap gap-1.5">${extra.map(i=>`<button data-a="slot" data-i="${i}" class="slot fill" style="min-height:0;padding:4px 8px"><span class="nm" style="-webkit-line-clamp:1">${cl[i].n?esc(cl[i].n):"ocupada"}</span></button>`).join("")}</div></div>`;
     h += planEditor(it);
     h += descH + noteH;
-    h += `<div class="mt-2 text-xs text-slate-500">Rua desta caixa<div class="mt-1 flex gap-2"><button data-a="stpick" class="flex-1 min-w-0 flex items-center justify-between gap-2 rounded-lg border border-slate-300 px-2.5 py-2 text-sm text-slate-900 text-left"><span class="truncate">${sid&&stLabel(sid)?esc(stLabel(sid)):"&nbsp;"}</span><span class="text-slate-400">▾</span></button></div><button data-a="allst" class="mt-1.5 rounded-lg border border-sky-300 text-sky-700 px-2.5 py-1.5 text-xs font-semibold">➕ Adicionar rua</button></div>`;
+    h += `<div class="mt-2 text-xs text-slate-500">Rua desta caixa<div class="mt-1 flex gap-2 ruar"><button data-a="stpick" class="flex-1 min-w-0 flex items-center justify-between gap-2 rounded-lg border border-slate-300 px-2.5 py-2 text-sm text-slate-900 text-left"><span class="truncate">${sid&&stLabel(sid)?esc(stLabel(sid)):"&nbsp;"}</span><span class="text-slate-400">▾</span></button><button data-a="allst" class="rounded-lg border border-sky-300 text-sky-700 px-2.5 py-1.5 text-xs font-semibold">＋ Rua</button></div></div>`;
   }
   h += linkBlock(it);
   h += photoBlock(it);
@@ -3009,16 +3113,18 @@ function applyHdr(){
 }
 const perModal=document.getElementById("perModal"), perBody=document.getElementById("perBody");
 function perSave(){ draftDirty=false; save(); }
-let perSec="hdr";
+let perSec="hdr", nsDraft=null;
 const PER_TITLES={conta:"👤 Conta",rur:"📶 Rede (zona rural e armário)",hdr:"🎨 Cor da barra de cima",slot:"🟩 Vagas ocupadas (dentro das caixas)",cx:"🗺 Cores das caixas no mapa",ceo:"📡 Personalização CEO",cid:"🏙 Cidades"};
 function drawPer(){
-  const cur=look.hdr||"";
+  const cur=look.hdr||"", selNs=(nsDraft===null?(look.ns==="1"?"1":""):nsDraft), nsChg=(selNs!==(look.ns==="1"?"1":""));
   const S={}; S.hdr=`<div><div class="flex flex-wrap gap-2 items-center">${HDR_COLORS.map(c=>`<button data-hc="${c}" class="sw ${cur===c?"on":""}" style="background:${c||"#0056b3"}" title="${c||"Padrão (azul Ultranet)"}"></button>`).join("")}
     <label class="flex items-center gap-1 text-xs ml-1">Outra: <input id="perColor" type="color" value="${hdrSafe(cur)||"#0056b3"}" class="w-9 h-7 p-0 border-0 bg-transparent"></label></div>
     <p class="text-xs opacity-70 mt-1">A primeira bolinha é a cor padrão. Cores muito claras são escurecidas para o texto branco continuar legível. <b>Vale só neste aparelho.</b></p>
     <div class="mt-4 pt-3 border-t border-slate-200"><div class="text-sm font-bold mb-1">Estilo da tela inicial</div>
-    <div class="flex gap-2"><button type="button" data-ns="" class="cchip flex-1 ${look.ns==="1"?"":"on"}">Clássico</button><button type="button" data-ns="1" class="cchip flex-1 ${look.ns==="1"?"on":""}">Novo</button></div>
-    <p class="text-xs opacity-70 mt-1"><b>Clássico</b> é como sempre foi. <b>Novo</b> deixa as etiquetas das caixas, o painel do olho 👁 e a barra de baixo mais leves. As informações e os botões são os mesmos. <b>Vale só neste aparelho.</b></p></div></div>`;
+    <div class="flex gap-2"><button type="button" data-ns="" class="cchip flex-1 ${selNs===""?"on":""}">Clássico</button><button type="button" data-ns="1" class="cchip flex-1 ${selNs==="1"?"on":""}">Novo</button></div>
+    <button type="button" data-nssave="1" class="mt-2 w-full rounded-xl py-2.5 font-bold text-sm ${nsChg?"bg-emerald-600 text-white":"bg-slate-200 text-slate-400"}" ${nsChg?"":"disabled"}>${nsChg?"💾 Salvar estilo":"✔ Estilo salvo"}</button>
+    ${nsChg?'<p class="text-xs mt-1" style="color:#b45309">Escolheu outro estilo: toque em <b>Salvar estilo</b> para aplicar.</p>':""}
+    <p class="text-xs opacity-70 mt-1"><b>Clássico</b> é como sempre foi. <b>Novo</b> deixa a tela inicial mais leve: barra de cima flutuante, etiquetas das caixas com selo, painel do olho 👁 e barra de baixo. As informações e os botões são os mesmos. <b>Vale só neste aparelho.</b></p></div></div>`;
   const E=perEff(), sb=E.bg||"", sx=E.tx||"";
   S.slot=`<div>${cityChips()}
     <div class="text-xs mb-1">Cor do fundo:</div><div class="flex flex-wrap gap-2 items-center">${SLOT_BG.map(c=>`<button data-sb="${c}" class="sw ${sb===c?"on":""}" style="background:${c||"#10b981"}" title="${c||"Padrão (verde)"}"></button>`).join("")}
@@ -3062,7 +3168,7 @@ function drawPer(){
 document.getElementById("btnCabEd").onclick=()=>{ menu.classList.add("hidden");
   if(region==="all"){ toast("Escolha uma cidade nas abas do topo para editar os cabos dela."); return; }
   setCab(true); hintOnce("cabed","🧵 Editor de cabos: toque numa linha para escolher o cabo, ou use ＋ Novo cabo."); };
-document.getElementById("menu").addEventListener("click",e=>{ const b=e.target.closest("[data-per]"); if(!b) return; perSec=b.dataset.per; perCity=null; perD={}; perT={}; perDirty=false; document.getElementById("menu").classList.add("hidden"); closeSheet(); drawPer(); perModal.classList.remove("hidden"); });
+document.getElementById("menu").addEventListener("click",e=>{ const b=e.target.closest("[data-per]"); if(!b) return; perSec=b.dataset.per; nsDraft=null; perCity=null; perD={}; perT={}; perDirty=false; document.getElementById("menu").classList.add("hidden"); closeSheet(); drawPer(); perModal.classList.remove("hidden"); });
 function closePer(){ if(perDirty){ if(confirm("Salvar as alterações?\n\nOK = Salvar\nCancelar = Descartar as alterações")) perCommit(); else perCancel(); } perModal.classList.add("hidden"); }
 document.getElementById("perClose").onclick=closePer;
 document.getElementById("perBar").addEventListener("click",e=>{ const d=e.target.dataset.pd; if(d==="save"){ perCommit(); toast("✔ Salvo"); } else if(d==="cancel") perCancel(); });
@@ -3077,7 +3183,8 @@ perBody.addEventListener("click",e=>{
   if(b.dataset.rg){ const x=byId[b.dataset.rg]; if(x){ closePer(); if(region!=="all"&&x.region!==region){ region=x.region; drawTabs(); render(); } map.setView([x.lat,x.lng],18); openSheet(x.id); } return; }
   if(b.dataset.pc){ perCity=b.dataset.pc; perPreview(); drawPer(); return; }
   if(b.dataset.cs){ perSet(LOOKKEY[b.dataset.cs],""); drawPer(); return; }
-  if(b.dataset.ns!==undefined){ look.ns=b.dataset.ns; lookSave(); applyNs(); drawPer(); return; }
+  if(b.dataset.ns!==undefined){ nsDraft=b.dataset.ns; drawPer(); return; }
+  if(b.dataset.nssave){ if(nsDraft!==null){ look.ns=nsDraft; lookSave(); applyNs(); nsDraft=null; toast("✔ Estilo salvo"); drawPer(); } return; }
   if(b.dataset.hc!==undefined){ look.hdr=b.dataset.hc; lookSave(); applyHdr(); drawPer(); return; }
   if(b.dataset.sb!==undefined){ perSet("bg",b.dataset.sb); drawPer(); return; }
   if(b.dataset.sx!==undefined){ perSet("tx",b.dataset.sx); drawPer(); return; }
@@ -4360,21 +4467,22 @@ function recMarkLine(x){
 }
 function recCard(x){
   const main=canSend(), st=recSt(x.status), d=recDraft[x.id]||{}, done=recIsDone(x), busy=!!recSending[x.id];
-  const showOpts=!busy&&(!done||recOpenId===x.id);
+  const open=recOpenId===x.id && !busy, showOpts=open;
   const venc=x.status==="esperar"&&x.until&&x.until<=recToday();
-  const tag=`<span class="inline-block rounded-full px-2 py-0.5 text-[10.5px] font-extrabold" style="background:${st[1]};color:${st[2]}">${esc(st[0])}${x.status==="esperar"&&x.until?" até "+recDay(x.until):""}</span>`;
-  let h=`<div class="rc${recFlash[x.id]?" rcok":""}" data-id="${esc(x.id)}" data-sig="${esc(recSig(x))}"><div><b>${esc(x.nome)}</b> ${tag}</div>`
+  const pend=x.status==="pend";
+  const lab=pend?"sem marca":(st[0]+(x.status==="esperar"&&x.until?" até "+recDay(x.until):""));
+  const pf=pend?"#64748b":st[2], pb=pend?"#e2e8f0":st[1];
+  const tag=busy?`<span class="rcp" style="--pb:#e2e8f0;--pf:#475569"><span class="rcsp"></span>Enviando…</span>`:`<span class="rcp" style="--pb:${pb};--pf:${pf}">${venc?"⏰ ":""}${esc(lab)}</span>`;
+  let h=`<div class="rc${open?" rco":""}${recFlash[x.id]?" rcok":""}" data-id="${esc(x.id)}" data-sig="${esc(recSig(x))}" style="--pf:${pf}"><div class="rch"><b class="rcn2">${esc(x.nome)}</b>${tag}<i class="rcv">${open?"▴":"▾"}</i></div>`;
+  if(!open) return h+`</div>`;
+  h+=(x.status!=="pend"?`<div class="rcmk">${esc(st[0])}${x.status==="esperar"&&x.until?" até "+recDay(x.until):""}</div>`:"")
     +(x.end?`<div class="rcs">📍 ${esc(x.end)}</div>`:"")
     +(x.obs?`<div class="rcs" style="color:#0056b3">📝 ${esc(x.obs)}</div>`:"")
     +(x.det?`<div class="rcs">“${esc(x.det)}”</div>`:"")
     +`<div class="rcl snt">📤 Enviado por <b>${esc(nameFromEmail(x.createdBy||x.by||""))}</b> · ${recDt(x.created)}${x.resent?" · ↻ reenviado "+recDt(x.resent):""}</div>`
     +(x.status!=="pend"?recMarkLine(x):"")
     +(x.prevSt&&x.status!=="pend"?`<div class="rcl old">↩ Antes: ${esc(recSt(x.prevSt)[0])}${x.prevSt==="esperar"&&x.prevUntil?" até "+recDay(x.prevUntil):""} · ${esc(nameFromEmail(x.prevBy||""))} · ${recDt(x.prevAt)}</div>`:"")
-    +(venc?`<div class="rcl ven">⏰ A espera venceu — remarque</div>`:"")
-    +(busy?`<div class="rcl pen"><span class="rcsp"></span>Enviando…</div>`:"");
-  if(main){
-    h+=`<div class="rca">${done?"":`<button type="button" data-rre="${esc(x.id)}" class="rcx re" aria-label="Reenviar" title="Reenviar">↻ Reenviar</button>`}<button type="button" data-red="${esc(x.id)}" class="rcx" aria-label="Editar" title="Editar">✏</button><button type="button" data-rdel="${esc(x.id)}" class="rcx del" aria-label="Apagar" title="Apagar">🗑</button></div>`;
-  }
+    +(venc?`<div class="rcl ven">⏰ A espera venceu — remarque</div>`:"");
   if(showOpts){
     const sel=d.st||"";
     h+=`<div class="mt-2 flex flex-wrap gap-1.5">${recOpts().map(([k,n])=>`<button type="button" data-rs="${esc(k)}" data-id="${esc(x.id)}" class="rcb${sel===k?" on":""}">${esc(n)}</button>`).join("")}</div>`;
@@ -4382,6 +4490,9 @@ function recCard(x){
       h+=(sel==="esperar"?`<div class="rcs mt-2">Até quando? (se quiser)</div><input type="date" data-rdate="${esc(x.id)}" value="${esc(d.until||"")}" class="rci mt-1">`:"")
         +`<div class="flex gap-2 mt-2"><input type="text" maxlength="140" data-rdet="${esc(x.id)}" value="${esc(d.det!==undefined?d.det:(x.det||""))}" placeholder="Detalhe (opcional)" class="rci" style="flex:1"><button type="button" data-rsave="${esc(x.id)}" class="scbig" style="width:auto;padding:8px 16px;font-size:14px">Enviar ✔</button></div>`;
     }
+  }
+  if(main){
+    h+=`<div class="rca">${done?"":`<button type="button" data-rre="${esc(x.id)}" class="rcx re" aria-label="Reenviar" title="Reenviar">↻ Reenviar</button>`}<button type="button" data-red="${esc(x.id)}" class="rcx" aria-label="Editar" title="Editar">✎ Editar</button><button type="button" data-rdel="${esc(x.id)}" class="rcx del" aria-label="Apagar" title="Apagar">🗑 Apagar</button></div>`;
   }
   return h+`</div>`;
 }
@@ -4392,6 +4503,7 @@ function recChrome(){
   document.getElementById("recAddBar").classList.toggle("hidden",!main);
   document.getElementById("recFoot").classList.toggle("hidden",!(main&&recItems.length));
   document.getElementById("recAddBar").style.paddingBottom=(main&&recItems.length)?"":"calc(env(safe-area-inset-bottom) + 14px)";
+  const cn=document.getElementById("recCnt"); if(cn) cn.innerHTML=`<span>${recItems.length} cliente${recItems.length===1?"":"s"}</span>${pend?`<b>${pend} pendente${pend===1?"":"s"}</b>`:""}`;
   const ra=document.getElementById("recResendAll"); ra.classList.toggle("hidden",!pend); ra.textContent="↻ Reenviar pendentes ("+pend+")";
   const g=document.getElementById("recGear"); if(g) g.classList.toggle("hidden",!isMain());
 }
@@ -4451,7 +4563,8 @@ recList.addEventListener("click",e=>{
     return; }
   if(e.target.closest("a,input,button")) return;
   const c=e.target.closest(".rc"); if(!c) return; const id=c.dataset.id, x=recItems.find(y=>y.id===id);
-  if(x&&recIsDone(x)&&!recSending[id]){ const prev=recOpenId; recOpenId=(recOpenId===id)?null:id; recRefreshCard(id); if(prev&&prev!==id&&recList.querySelector(`.rc[data-id="${prev}"]`)) recRefreshCard(prev); }
+  if(recOpenId===id && !e.target.closest(".rch")) return;       // aberto: só o nome (topo) fecha
+  if(x&&!recSending[id]){ const prev=recOpenId; recOpenId=(recOpenId===id)?null:id; recRefreshCard(id); if(prev&&prev!==id&&recList.querySelector(`.rc[data-id="${prev}"]`)) recRefreshCard(prev); }
 });
 recList.addEventListener("input",e=>{ const id=e.target.dataset.rdet||e.target.dataset.rdate; if(!id) return; recDraft[id]=Object.assign(recDraft[id]||{},e.target.dataset.rdet?{det:e.target.value}:{until:e.target.value}); });
 document.getElementById("recEditOk").onclick=()=>{
