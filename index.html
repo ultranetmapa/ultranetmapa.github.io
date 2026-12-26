@@ -558,18 +558,20 @@
   body.bb #fibraStats{display:block;margin:8px 10px 10px;padding:7px 10px;border-radius:10px;font-size:11.5px;line-height:1.45;background:rgba(15,23,42,.88);color:#fff}
   html.dark body.bb #fibraStats{background:rgba(255,255,255,.08)}
   #botBar{display:none}
-  body.bb #botBar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:950;height:calc(46px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#fff;border-top:1px solid #e2e8f0;box-shadow:0 -4px 16px rgba(0,0,0,.10)}
+  body.bb #botBar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:950;height:calc(var(--bbh,46px) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#fff;border-top:1px solid #e2e8f0;box-shadow:0 -4px 16px rgba(0,0,0,.10)}
   html.dark body.bb #botBar{background:#1a1a1a;border-color:#2a2a2a}
-  #botBar button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:10px;font-weight:700;color:#64748b;position:relative}
+  #botBar button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:var(--bbf,10px);font-weight:700;color:#64748b;position:relative}
   #botBar button[hidden]{display:none}
   html.dark #botBar button{color:#a1a1aa}
   #botBar button.on{color:#2563eb}
   html.dark #botBar button.on{color:#60a5fa}
-  #botBar svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  #botBar svg{width:var(--bbi,21px);height:var(--bbi,21px);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   #botBar .bd{position:absolute;top:3px;left:calc(50% + 7px);background:#ef4444;color:#fff;border-radius:9px;font-size:10px;padding:0 5px;line-height:15px}
   #botBar .bd.hidden{display:none}
-  body.bb #btnGps{bottom:calc(env(safe-area-inset-bottom) + 58px)!important}
-  @media(min-width:700px){body.bb #botBar{left:50%;right:auto;width:420px;transform:translateX(-50%);border-radius:16px 16px 0 0;border:1px solid #e2e8f0;border-bottom:0}html.dark body.bb #botBar{border-color:#2a2a2a}body.bb #sheet:not(.closed){bottom:62px!important}}
+  body.bb #btnGps{bottom:calc(env(safe-area-inset-bottom) + var(--bbh,46px) + 12px)!important}
+  body.bbg #btnGps{display:none!important}
+  #botBar button.bboff{display:none!important}
+  @media(min-width:700px){body.bb #botBar{left:50%;right:auto;width:420px;transform:translateX(-50%);border-radius:16px 16px 0 0;border:1px solid #e2e8f0;border-bottom:0}html.dark body.bb #botBar{border-color:#2a2a2a}body.bb #sheet:not(.closed){bottom:calc(var(--bbh,46px) + 16px)!important}}
   #recPanel .rcsum{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;font-size:13.5px;color:#64748b;border-bottom:1px solid #e2e8f0}
   #recPanel .rcsum b{color:#ea580c;font-weight:800}
   html.dark #recPanel .rcsum{color:#a1a1aa;border-color:#222}
@@ -704,6 +706,45 @@
   #fibraPanel .bub small,body.ns #fibraPanel .bub small,body:not(.ns) #fibraPanel .bub small{font-size:10.5px!important}
   body.ns #fibraPanel .bub.on::after{display:none!important}
   body.bb:not(.bbs) #hdr>#tabs #cityBtn{margin-top:6px}
+
+  .pvb{flex:1;border:1.5px solid #cbd5e1;border-radius:12px;padding:5px;background:#f1f5f9;color:#64748b;font-size:12px;font-weight:700;text-align:center;-webkit-tap-highlight-color:transparent}
+  .pvb.on{border-color:#3b82f6;color:#2563eb;background:rgba(59,130,246,.12)}
+  html.dark .pvb{background:#0a0a0a;border-color:#2e2e32;color:#9ca3af}
+  html.dark .pvb.on{border-color:#3b82f6;color:#6aaeff;background:rgba(59,130,246,.18)}
+  .pv{position:relative;height:104px;border-radius:8px;margin-bottom:5px;overflow:hidden;background:#e8ece6;border:1px solid #d5dce6;pointer-events:none}
+  html.dark .pv{background:#16202f;border-color:#2a2d34}
+  .pv u{position:absolute;width:7px;height:7px;border-radius:50%;background:#16a34a}
+  .pv i{position:absolute;border-radius:99px}
+  .pv .pvh{position:absolute;left:0;right:0;top:0;height:32px}
+  html.dark .pv .pvh{background:#000!important}
+  .pv .pvh i{background:rgba(255,255,255,.9)}
+  .pv .pvh i.a{left:22px;top:6px;width:64px;height:9px}.pv .pvh i.b{left:5px;top:5px;width:12px;height:12px;background:rgba(255,255,255,.4)}.pv .pvh i.c{left:5px;top:21px;width:46px;height:7px;background:rgba(255,255,255,.4)}
+  .pv.pvn i{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+  html.dark .pv.pvn i{background:#1c2432}
+  .pv.pvn i.a{left:5px;top:5px;width:12px;height:12px}.pv.pvn i.b{left:21px;top:5px;width:64px;height:10px}.pv.pvn i.c{left:5px;top:21px;width:46px;height:8px}
+  .pv.pvn.bon i.b{display:none}.pv.pvn.bon i.c{left:21px;top:6px}
+  .pv .pvbar{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-around;align-items:center;background:#fff;border-top:1px solid #e2e8f0}
+  html.dark .pv .pvbar{background:#0a0a0a;border-color:#2a2d34}
+  .pv .pvbar b{width:9px;height:9px;border-radius:3px;background:#94a3b8}
+  .pvbig{position:relative;height:130px;border-radius:10px;overflow:hidden;background:#e8ece6;border:1px solid #d5dce6;margin-top:8px}
+  html.dark .pvbig{background:#16202f;border-color:#2a2d34}
+  .pvbig u{position:absolute;width:8px;height:8px;border-radius:50%;background:#16a34a}
+  .pvbig .pvbar2{position:absolute;left:0;right:0;bottom:0;display:flex;background:#fff;border-top:1px solid #e2e8f0}
+  html.dark .pvbig .pvbar2{background:#1a1a1a;border-color:#2a2a2a}
+  .pvbig .pvbar2 span{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-weight:700;color:#64748b}
+  html.dark .pvbig .pvbar2 span{color:#a1a1aa}
+  .pvbig .pvbar2 svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .bbrng{width:100%;accent-color:var(--ac,#0056b3);height:30px}
+  .bbit{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1.5px solid #cbd5e1;background:#f1f5f9;border-radius:12px;padding:6px 10px;margin-top:6px;font-weight:700;font-size:13px;color:#475569}
+  .bbit svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .bbit .bbn{margin-left:auto;width:22px;height:22px;border-radius:50%;border:1.5px solid #cbd5e1;display:flex;align-items:center;justify-content:center;font-size:12px}
+  .bbit.on{border-color:#3b82f6;color:#2563eb;background:rgba(59,130,246,.12)}
+  .bbit.on .bbn{background:#2563eb;border-color:#2563eb;color:#fff}
+  .bbit.lock{opacity:.8}
+  html.dark .bbit{background:#0a0a0a;border-color:#2e2e32;color:#9ca3af}
+  html.dark .bbit .bbn{border-color:#2e2e32}
+  html.dark .bbit.on{border-color:#3b82f6;color:#6aaeff;background:rgba(59,130,246,.18)}
+  html.dark .bbit.on .bbn{background:#3b82f6;border-color:#3b82f6;color:#fff}
 </style>
 
 <style id="v347">
@@ -773,7 +814,7 @@
 <div id="map"></div>
 
 <!-- Estatísticas -->
-<nav id="botBar" aria-label="Atalhos"><button type="button" data-bb="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Buscar</span></button><button type="button" data-bb="rec" hidden><svg viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><span>Recolhidos</span><i id="bbBd" class="bd hidden"></i></button><button type="button" data-bb="qr"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg><span>Ler QR</span></button><button type="button" data-bb="more"><svg viewBox="0 0 24 24"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg><span>Mais</span></button></nav>
+<nav id="botBar" aria-label="Atalhos"><button type="button" data-bb="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Buscar</span></button><button type="button" data-bb="rec" hidden><svg viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><span>Recolhidos</span><i id="bbBd" class="bd hidden"></i></button><button type="button" data-bb="qr"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg><span>Ler QR</span></button><button type="button" data-bb="gps"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Local</span></button><button type="button" data-bb="eye"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Mostrar</span></button><button type="button" data-bb="city"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V8l7-4 7 4v13"/><path d="M9 21v-6h6v6"/></svg><span>Cidade</span></button><button type="button" data-bb="more"><svg viewBox="0 0 24 24"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg><span>Mais</span></button></nav>
 <div id="stats" class="fixed left-2 z-[900] bg-slate-900/90 text-white text-xs rounded-lg px-3 py-1.5 shadow" style="bottom:calc(env(safe-area-inset-bottom) + 12px)"></div>
 
 <!-- Barra do modo edição -->
@@ -1342,7 +1383,7 @@ function rebuildRegions(){            // nomes das cidades: padrão + renomeadas
   Object.keys(REGION_DEF).forEach(k=>{ REGIONS[k]=(state.cityNames&&state.cityNames[k])||REGION_DEF[k]; });
   (state.cityExtra||[]).forEach(c=>{ REGIONS[c.id]=c.name; });
 }
-const APP_VERSION = "3.77";
+const APP_VERSION = "3.78";
 /* Estilo da tela inicial: Clássico (padrão) ou Novo. Só muda o visual; fica salvo só neste aparelho. */
 var NS=1; try{ NS=(JSON.parse(localStorage.getItem("ftth_look")||"{}").ns==="0")?0:1; }catch(e){}   /* estilo Novo é o padrão; "0" = Clássico */
 try{ document.body.classList.toggle("ns",!!NS); }catch(e){}
@@ -1795,7 +1836,7 @@ document.getElementById("cityPop").addEventListener("click",e=>{
   if(k===region) return;
   region=k; closeSheet(); cancelPlacing(); drawTabs(); fit();
 });
-document.addEventListener("click",e=>{ const p=document.getElementById("cityPop"); if(p&&!p.classList.contains("hidden")&&!p.contains(e.target)&&!e.target.closest("#cityBtn")) p.classList.add("hidden"); },true);
+document.addEventListener("click",e=>{ const p=document.getElementById("cityPop"); if(p&&!p.classList.contains("hidden")&&!p.contains(e.target)&&!e.target.closest("#cityBtn")&&!e.target.closest('#botBar [data-bb="city"]')) p.classList.add("hidden"); },true);
 document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeCityPop(); });
 
 /* ======================= LIGAÇÃO CTO -> CEO ======================= */
@@ -3131,7 +3172,7 @@ function hdrSafe(hex){            // texto da barra é branco: escurece cores mu
   return "#"+[r,g,b].map(v=>v.toString(16).padStart(2,"0")).join("");
 }
 /* Cores de Personalizar (barra de cima e vagas): ficam só NESTE aparelho; não vão para a nuvem */
-let look={hdr:"",bg:"",tx:"",cf:"",co:"",cw:"",cc:"",cy:"",cr:"",ns:"",bb:""};
+let look={hdr:"",bg:"",tx:"",cf:"",co:"",cw:"",cc:"",cy:"",cr:"",ns:"",bb:"",bh:"",bi:""};
 const LOOKKEY={full:"cf",ok:"co",warn:"cw",ceo:"cc"};
 try{ const j=localStorage.getItem("ftth_look");
   if(j) look=Object.assign(look,JSON.parse(j));
@@ -3188,7 +3229,22 @@ function accentOf(){
   }
   return c;
 }
-function applyBb(){ document.body.classList.toggle("bb",look.bb==="1"); if(look.bb!=="1") document.body.classList.remove("bbs"); }
+const BB_ORDER=["search","rec","qr","gps","eye","city","more"], BB_DEF=["search","rec","qr","more"];
+const BB_INFO={search:["Buscar",'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>'],
+  rec:["Recolhidos",'<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>'],
+  qr:["Ler QR",'<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/>'],
+  gps:["Minha localização",'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>'],
+  eye:["O que mostrar",'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'],
+  city:["Trocar de cidade",'<path d="M3 21h18"/><path d="M5 21V8l7-4 7 4v13"/><path d="M9 21v-6h6v6"/>'],
+  more:["Mais (Configurações)",'<line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/>']};
+const BB_SHORT={search:"Buscar",rec:"Recolhidos",qr:"Ler QR",gps:"Local",eye:"Mostrar",city:"Cidade",more:"Mais"};
+function bbH(){ const n=parseInt(look.bh,10); return (n>=38&&n<=64)?n:46; }
+function bbSel(){ const l=(look.bi||"").split(",").filter(k=>BB_ORDER.includes(k)); const set=new Set(l.length?l:BB_DEF); set.add("more"); let a=BB_ORDER.filter(k=>set.has(k)); if(a.length>5) a=a.filter(k=>k==="more"||a.indexOf(k)<4); return a; }
+function bbVars(h){ return {h:h+"px",i:Math.max(18,Math.min(27,Math.round(h*.46)))+"px",f:(h<42?9.5:h>56?11:10)+"px"}; }
+function applyBb(){ document.body.classList.toggle("bb",look.bb==="1"); if(look.bb!=="1") document.body.classList.remove("bbs");
+  const v=bbVars(bbH()), st=document.documentElement.style; st.setProperty("--bbh",v.h); st.setProperty("--bbi",v.i); st.setProperty("--bbf",v.f);
+  const sel=bbSel(); document.querySelectorAll("#botBar button[data-bb]").forEach(b=>b.classList.toggle("bboff",!sel.includes(b.dataset.bb)));
+  document.body.classList.toggle("bbg",look.bb==="1"&&sel.includes("gps")); }
 function applyNs(){ const n=look.ns==="0"?0:1; document.body.classList.toggle("ns",!!n); if(n!==NS){ NS=n; try{ render(); }catch(e){} } }
 function applyHdr(){
   document.body.classList.toggle("ns",look.ns!=="0"); applyBb();
@@ -3199,21 +3255,35 @@ function applyHdr(){
 }
 const perModal=document.getElementById("perModal"), perBody=document.getElementById("perBody");
 function perSave(){ draftDirty=false; save(); }
-let perSec="hdr", nsDraft=null, bbDraft=null;
+let perSec="hdr", nsDraft=null, bbDraft=null, bhDraft=null, biDraft=null;
 const PER_TITLES={conta:"👤 Conta",rur:"📶 Rede (zona rural e armário)",hdr:"🎨 Cor da barra de cima",slot:"🟩 Vagas ocupadas (dentro das caixas)",cx:"🗺 Cores das caixas no mapa",ceo:"📡 Personalização CEO",cid:"🏙 Cidades"};
+function bhName(h){ return (h<=42?"Fina":h<=52?"Média":"Grossa")+" · "+h; }
+function pvPhone(kind,bar){
+  const hc=hdrSafe(look.hdr)||"#0056b3";
+  return `<div class="pv ${kind==="c"?"pvc":"pvn"}${bar?" bon":""}">${kind==="c"?`<div class="pvh" style="background:${hc}"><i class="a"></i><i class="b"></i><i class="c"></i></div>`:`<i class="a"></i><i class="b"></i><i class="c"></i>`}<u style="left:24px;top:62px"></u><u style="left:66px;top:76px"></u><u style="left:94px;top:52px"></u>${bar?'<div class="pvbar" style="height:20px"><b></b><b></b><b></b><b></b></div>':""}</div>`; }
+function pvBig(h,sel){
+  const v=bbVars(h);
+  return `<div class="pvbig" id="pvBig"><u style="left:40px;top:34px"></u><u style="left:130px;top:62px"></u><u style="left:230px;top:30px"></u><div class="pvbar2" style="height:${h}px;font-size:${v.f}">${sel.map(k=>`<span><svg viewBox="0 0 24 24" style="width:${v.i};height:${v.i}">${BB_INFO[k][1]}</svg>${BB_SHORT[k]}</span>`).join("")}</div></div>`; }
 function drawPer(){
-  const cur=look.hdr||"", selNs=(nsDraft===null?(look.ns==="0"?"0":"1"):nsDraft), nsChg=(selNs!==(look.ns==="0"?"0":"1")), selBb=(bbDraft===null?(look.bb==="1"?"1":"0"):bbDraft), bbChg=(selBb!==(look.bb==="1"?"1":"0")), anyChg=nsChg||bbChg;
+  const cur=look.hdr||"", selNs=(nsDraft===null?(look.ns==="0"?"0":"1"):nsDraft), nsChg=(selNs!==(look.ns==="0"?"0":"1")), selBb=(bbDraft===null?(look.bb==="1"?"1":"0"):bbDraft), bbChg=(selBb!==(look.bb==="1"?"1":"0")), curBh=bbH(), selBh=(bhDraft===null?curBh:bhDraft), bhChg=(selBh!==curBh), curBi=bbSel(), selBi=(biDraft===null?curBi:biDraft), biChg=(selBi.join()!==curBi.join()), anyChg=nsChg||bbChg||bhChg||biChg;
   const S={}; S.hdr=`<div><div class="flex flex-wrap gap-2 items-center">${HDR_COLORS.map(c=>`<button data-hc="${c}" class="sw ${cur===c?"on":""}" style="background:${c||"#0056b3"}" title="${c||"Padrão (azul Ultranet)"}"></button>`).join("")}
     <label class="flex items-center gap-1 text-xs ml-1">Outra: <input id="perColor" type="color" value="${hdrSafe(cur)||"#0056b3"}" class="w-9 h-7 p-0 border-0 bg-transparent"></label></div>
     <p class="text-xs opacity-70 mt-1">A primeira bolinha é a cor padrão. Cores muito claras são escurecidas para o texto branco continuar legível. <b>Vale só neste aparelho.</b></p>
     <div class="mt-4 pt-3 border-t border-slate-200"><div class="text-sm font-bold mb-1">Estilo da tela inicial</div>
-    <div class="flex gap-2"><button type="button" data-ns="0" class="cchip flex-1 ${selNs==="0"?"on":""}">Clássico</button><button type="button" data-ns="1" class="cchip flex-1 ${selNs==="1"?"on":""}">Novo · padrão</button></div>
+    <div class="flex gap-2"><button type="button" data-ns="0" class="pvb ${selNs==="0"?"on":""}">${pvPhone("c",false)}Clássico</button><button type="button" data-ns="1" class="pvb ${selNs==="1"?"on":""}">${pvPhone("n",false)}Novo · padrão</button></div>
     <p class="text-xs opacity-70 mt-1"><b>Clássico</b> é como sempre foi. <b>Novo</b> deixa a tela inicial mais leve: barra de cima flutuante, etiquetas das caixas com selo, painel do olho 👁 e a faixa de números embaixo. As informações e os botões são os mesmos.</p></div>
     <div class="mt-4 pt-3 border-t border-slate-200"><div class="text-sm font-bold mb-1">Barra de baixo</div>
-    <div class="flex gap-2"><button type="button" data-bbs="0" class="cchip flex-1 ${selBb==="0"?"on":""}">Desligada · padrão</button><button type="button" data-bbs="1" class="cchip flex-1 ${selBb==="1"?"on":""}">Ligada</button></div>
-    <p class="text-xs opacity-70 mt-1">Ligada, aparecem 4 atalhos embaixo do mapa: <b>Buscar, Recolhidos, Ler QR e Mais</b> (as Configurações), e a busca, a engrenagem e o QR saem do topo. Desligada, tudo fica como sempre foi.</p></div>
+    <div class="flex gap-2"><button type="button" data-bbs="0" class="pvb ${selBb==="0"?"on":""}">${pvPhone(selNs==="0"?"c":"n",false)}Desligada · padrão</button><button type="button" data-bbs="1" class="pvb ${selBb==="1"?"on":""}">${pvPhone(selNs==="0"?"c":"n",true)}Ligada</button></div>
+    <p class="text-xs opacity-70 mt-1">Ligada, aparecem atalhos embaixo do mapa (você escolhe quais, até 5) e a busca, a engrenagem e o QR saem do topo. Desligada, tudo fica como sempre foi.</p>
+    ${selBb==="1"?`<div class="mt-3"><div class="flex items-center justify-between"><b class="text-sm">Grossura da barra</b><span id="bhLab" class="text-xs font-bold" style="color:var(--ac,#0056b3)">${bhName(selBh)}</span></div>
+      ${pvBig(selBh,selBi)}
+      <input id="bhRng" class="bbrng" type="range" min="38" max="64" step="2" value="${selBh}"><div class="flex justify-between text-xs opacity-70"><span>Fina</span><span>Média</span><span>Grossa</span></div>
+      <p class="text-xs opacity-70 mt-1">Arraste e o desenho acima muda na hora. Só vale depois de tocar em Salvar.</p>
+      <div class="flex items-center justify-between mt-3"><b class="text-sm">Atalhos da barra</b><span class="text-xs font-bold" style="color:var(--ac,#0056b3)">${selBi.length} de 5</span></div>
+      <p class="text-xs opacity-70">Toque para ligar ou desligar. A ordem é a da lista. No máximo 5. O <b>Mais</b> fica sempre ligado, é por ele que você chega nas Configurações.</p>
+      ${BB_ORDER.map(k=>{ const on=selBi.includes(k), lk=(k==="more"); return `<button type="button" data-bbi="${k}" class="bbit ${on?"on":""} ${lk?"lock":""}"><svg viewBox="0 0 24 24">${BB_INFO[k][1]}</svg>${BB_INFO[k][0]}${k==="rec"?' <span style="font-weight:500;font-size:11px;opacity:.7">(só para quem tem acesso)</span>':""}<span class="bbn">${on?"✓":""}</span></button>`; }).join("")}</div>`:""}</div>
     <div class="mt-4"><button type="button" data-nssave="1" class="w-full rounded-xl py-2.5 font-bold text-sm ${anyChg?"bg-emerald-600 text-white":"bg-slate-200 text-slate-400"}" ${anyChg?"":"disabled"}>${anyChg?"💾 Salvar":"✔ Tudo salvo"}</button>
-    ${anyChg?'<p class="text-xs mt-1" style="color:#b45309">Você mudou uma opção: toque em <b>Salvar</b> para aplicar.</p>':""}
+    ${anyChg?'<p id="nsNote" class="text-xs mt-1" style="color:#b45309">Você mudou uma opção: toque em <b>Salvar</b> para aplicar.</p>':""}
     <p class="text-xs opacity-70 mt-1"><b>Vale só neste aparelho.</b></p></div></div>`;
   const E=perEff(), sb=E.bg||"", sx=E.tx||"";
   S.slot=`<div>${cityChips()}
@@ -3258,7 +3328,7 @@ function drawPer(){
 document.getElementById("btnCabEd").onclick=()=>{ menu.classList.add("hidden");
   if(region==="all"){ toast("Escolha uma cidade nas abas do topo para editar os cabos dela."); return; }
   setCab(true); hintOnce("cabed","🧵 Editor de cabos: toque numa linha para escolher o cabo, ou use ＋ Novo cabo."); };
-document.getElementById("menu").addEventListener("click",e=>{ const b=e.target.closest("[data-per]"); if(!b) return; perSec=b.dataset.per; nsDraft=null; bbDraft=null; perCity=null; perD={}; perT={}; perDirty=false; document.getElementById("menu").classList.add("hidden"); closeSheet(); drawPer(); perModal.classList.remove("hidden"); });
+document.getElementById("menu").addEventListener("click",e=>{ const b=e.target.closest("[data-per]"); if(!b) return; perSec=b.dataset.per; nsDraft=null; bbDraft=null; bhDraft=null; biDraft=null; perCity=null; perD={}; perT={}; perDirty=false; document.getElementById("menu").classList.add("hidden"); closeSheet(); drawPer(); perModal.classList.remove("hidden"); });
 function closePer(){ if(perDirty){ if(confirm("Salvar as alterações?\n\nOK = Salvar\nCancelar = Descartar as alterações")) perCommit(); else perCancel(); } perModal.classList.add("hidden"); }
 document.getElementById("perClose").onclick=closePer;
 document.getElementById("perBar").addEventListener("click",e=>{ const d=e.target.dataset.pd; if(d==="save"){ perCommit(); toast("✔ Salvo"); } else if(d==="cancel") perCancel(); });
@@ -3275,7 +3345,11 @@ perBody.addEventListener("click",e=>{
   if(b.dataset.cs){ perSet(LOOKKEY[b.dataset.cs],""); drawPer(); return; }
   if(b.dataset.ns!==undefined){ nsDraft=b.dataset.ns; drawPer(); return; }
   if(b.dataset.bbs!==undefined){ bbDraft=b.dataset.bbs; drawPer(); return; }
-  if(b.dataset.nssave){ if(nsDraft!==null||bbDraft!==null){ if(nsDraft!==null) look.ns=nsDraft; if(bbDraft!==null) look.bb=bbDraft; lookSave(); applyNs(); applyBb(); nsDraft=null; bbDraft=null; toast("✔ Salvo"); drawPer(); } return; }
+  if(b.dataset.bbi){ const k=b.dataset.bbi; if(k==="more"){ toast("O Mais fica sempre na barra."); return; }
+    const cur=(biDraft===null?bbSel():biDraft).slice(), at=cur.indexOf(k);
+    if(at>=0) cur.splice(at,1); else { if(cur.length>=5){ toast("Máximo de 5 atalhos. Desligue um para ligar outro."); return; } cur.push(k); }
+    biDraft=BB_ORDER.filter(x=>cur.includes(x)); drawPer(); return; }
+  if(b.dataset.nssave){ if(nsDraft!==null||bbDraft!==null||bhDraft!==null||biDraft!==null){ if(nsDraft!==null) look.ns=nsDraft; if(bbDraft!==null) look.bb=bbDraft; if(bhDraft!==null) look.bh=(bhDraft===46?"":String(bhDraft)); if(biDraft!==null) look.bi=(biDraft.join()===BB_DEF.join()?"":biDraft.join()); lookSave(); applyNs(); applyBb(); nsDraft=null; bbDraft=null; bhDraft=null; biDraft=null; toast("✔ Salvo"); drawPer(); } return; }
   if(b.dataset.hc!==undefined){ look.hdr=b.dataset.hc; lookSave(); applyHdr(); drawPer(); return; }
   if(b.dataset.sb!==undefined){ perSet("bg",b.dataset.sb); drawPer(); return; }
   if(b.dataset.sx!==undefined){ perSet("tx",b.dataset.sx); drawPer(); return; }
@@ -3292,7 +3366,12 @@ perBody.addEventListener("click",e=>{
     state.cityExtra=state.cityExtra.filter(x=>x.id!==id); state.cst=state.cst.filter(x=>x.region!==id); _sm=null; rebuildRegions(); perSave();
     if(region===id){ region="sgb"; fit(); } drawTabs(); drawPer(); render(); return; }
 });
-perBody.addEventListener("input",e=>{ const k2=e.target.dataset&&e.target.dataset.cc2; if(k2){ perSet(LOOKKEY[k2],e.target.value); return; }
+perBody.addEventListener("input",e=>{ if(e.target.id==="bhRng"){ bhDraft=parseInt(e.target.value,10)||46; const v=bbVars(bhDraft), bar=document.querySelector("#pvBig .pvbar2"); if(bar){ bar.style.height=bhDraft+"px"; bar.style.fontSize=v.f; bar.querySelectorAll("svg").forEach(x=>{ x.style.width=v.i; x.style.height=v.i; }); }
+    const lb=document.getElementById("bhLab"); if(lb) lb.textContent=bhName(bhDraft);
+    const ch=(bhDraft!==bbH())||(nsDraft!==null&&nsDraft!==(look.ns==="0"?"0":"1"))||(bbDraft!==null&&bbDraft!==(look.bb==="1"?"1":"0"))||(biDraft!==null&&biDraft.join()!==bbSel().join());
+    const sv=document.querySelector("[data-nssave]"); if(sv){ sv.disabled=!ch; sv.className="w-full rounded-xl py-2.5 font-bold text-sm "+(ch?"bg-emerald-600 text-white":"bg-slate-200 text-slate-400"); sv.textContent=ch?"💾 Salvar":"✔ Tudo salvo"; }
+    return; }
+  const k2=e.target.dataset&&e.target.dataset.cc2; if(k2){ perSet(LOOKKEY[k2],e.target.value); return; }
   if(e.target.id==="perColor"){ look.hdr=e.target.value; lookSave(); applyHdr(); }
   else if(e.target.id==="perSlotBg"){ perSet("bg",e.target.value); }
   else if(e.target.id==="perSlotTx"){ perSet("tx",e.target.value); } });
@@ -3318,8 +3397,9 @@ function openFibraPanel(open){
   if(open){ fibraPanel.style.top=Math.max(60,Math.round(document.getElementById("tabs").getBoundingClientRect().bottom+6))+"px"; drawFibraPanel(); }
   fibraPanel.classList.toggle("hidden",!open);
   const bi=document.getElementById("btnInfo"); if(bi) bi.classList.toggle("on",!!open);
+  const be=document.querySelector('#botBar [data-bb="eye"]'); if(be) be.classList.toggle("on",!!open);
 }
-document.addEventListener("click",e=>{ if(fibraPanel.classList.contains("hidden")) return; if(e.target.closest("#fibraPanel")||e.target.closest("#btnInfo")) return; openFibraPanel(false); },true);
+document.addEventListener("click",e=>{ if(fibraPanel.classList.contains("hidden")) return; if(e.target.closest("#fibraPanel")||e.target.closest("#btnInfo")||e.target.closest('#botBar [data-bb="eye"]')) return; openFibraPanel(false); },true);
 fibraPanel.addEventListener("click",e=>{
   const b=e.target.closest("[data-f]"); if(!b) return; const f=b.dataset.f;
   if(f==="close") return openFibraPanel(false);
@@ -4646,6 +4726,9 @@ document.getElementById("botBar").addEventListener("click",e=>{
   if(k==="search"){ if(document.body.classList.contains("bbs")){ bbSearchOff(true); return; } closeSheet(); document.body.classList.add("bbs"); const q=document.getElementById("search"); q.focus(); try{ q.select(); }catch(_){} return; }
   if(k==="rec"){ bbSearchOff(true); openRec(); return; }
   if(k==="qr"){ bbSearchOff(true); document.getElementById("btnScanTop").click(); return; }
+  if(k==="gps"){ bbSearchOff(true); document.getElementById("btnGps").click(); return; }
+  if(k==="eye"){ bbSearchOff(true); document.getElementById("btnInfo").click(); return; }
+  if(k==="city"){ bbSearchOff(true); toggleCityPop(); return; }
   if(k==="more"){ bbSearchOff(true); document.getElementById("btnMenu").click(); }
 });
 
