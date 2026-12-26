@@ -526,7 +526,7 @@
   body.ns .leaflet-bar a,html.dark body.ns .leaflet-bar a{background:transparent!important;color:var(--gtx)!important;border-color:var(--glb)!important}
   /* ===== v3.75: visual novo das telas aprovadas (só aparência; as funções são as mesmas) ===== */
   /* Recolhidos: lista só com nomes */
-  /* v3.76: foto pela câmera, abas Recolhidos/Pendências, barra de baixo (opcional) */
+  /* v3.77: foto pela câmera e barra de baixo (opcional) */
   #fotoPick{position:fixed;inset:0;z-index:1480;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center}
   #fotoPick.hidden{display:none}
   #fpBox{width:100%;max-width:520px;background:#fff;color:#0f172a;border-radius:18px 18px 0 0;padding:14px 16px calc(env(safe-area-inset-bottom) + 14px)}
@@ -538,61 +538,38 @@
   #fpBox .fpb::after{content:"›";font-size:26px;font-weight:400;opacity:.8}
   #fpBox .fpc{display:block;width:100%;text-align:center;padding:10px;font-weight:700;opacity:.7}
   @media(min-width:700px){#fotoPick{align-items:center}#fpBox{border-radius:18px;max-width:380px}}
-  .rctabs{display:flex;gap:6px;padding:8px 14px 4px}
-  .rctabs button{flex:1;height:38px;border-radius:12px;font-weight:800;font-size:14px;background:#f1f5f9;color:#475569;border:1px solid #e2e8f0;display:flex;align-items:center;justify-content:center;gap:6px}
-  .rctabs button.on{background:#2563eb;border-color:#2563eb;color:#fff}
-  .rctabs .bd{background:#ef4444;color:#fff;border-radius:9px;font-size:11px;padding:0 6px;line-height:17px}
-  .rctabs .bd.hidden{display:none}
-  html.dark .rctabs button{background:#1e1e1e;border-color:#2a2a2a;color:#a1a1aa}
-  html.dark .rctabs button.on{background:#2563eb;border-color:#2563eb;color:#fff}
-  #pdWrap{display:none;flex:1;min-height:0;flex-direction:column}
-  #recPanel.pdon #pdWrap{display:flex}
-  #recPanel.pdon #recCnt,#recPanel.pdon #recList,#recPanel.pdon #recAddBar,#recPanel.pdon #recFoot,#recPanel.pdon #recGear{display:none!important}
-  #pdWrap .pdchips{display:flex;gap:6px;flex-wrap:wrap;padding:6px 14px 2px}
-  #pdWrap .pdchips button{border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:700;border:1px solid #cbd5e1;color:#475569;background:transparent}
-  #pdWrap .pdchips button.on{background:#0f172a;color:#fff;border-color:#0f172a}
-  html.dark #pdWrap .pdchips button{border-color:#3f3f46;color:#a1a1aa}
-  html.dark #pdWrap .pdchips button.on{background:#f4f4f5;color:#111;border-color:#f4f4f5}
   #pdList{flex:1;overflow-y:auto;min-height:0}
-  .pdc{position:relative;display:flex;align-items:center;gap:12px;padding:13px 14px 13px 20px;border-bottom:1px solid #e2e8f0}
-  html.dark .pdc{border-color:#222}
-  .pdc::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:5px;border-radius:0 5px 5px 0;background:var(--pf,#94a3b8)}
-  .pdc[data-go]{cursor:pointer}
-  .pdc .pdk{flex:none;width:28px;height:28px;border-radius:50%;border:2.5px solid #94a3b8;background:transparent;position:relative}
-  .pdc .pdk.auto{border-style:dashed;opacity:.55}
-  .pdc .pdk.on{background:#16a34a;border-color:#16a34a}
-  .pdc .pdk.on::after{content:"✓";position:absolute;inset:0;color:#fff;font-size:16px;font-weight:800;line-height:23px;text-align:center}
-  .pdc .pdb{flex:1;min-width:0}
-  .pdc .pdb b{display:block;font-size:15.5px;font-weight:800;overflow-wrap:anywhere}
-  .pdc .pdb>span{display:block;font-size:13px;opacity:.75;margin-top:1px}
-  .pdc .pdm{display:flex;align-items:center;gap:8px;margin-top:5px}
-  .pdc .pdm small{font-size:11.5px;opacity:.65}
-  .pdc .pdt{font-style:normal;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 10px;color:var(--pf);border:1px solid var(--pf);background:color-mix(in srgb,var(--pf) 14%,transparent)}
-  .pdc .pdx{flex:none;width:32px;height:32px;border-radius:10px;opacity:.55;font-size:16px}
-  .pdc .pdg{flex:none;font-size:24px;opacity:.5}
-  .pdc.dn .pdb b{text-decoration:line-through;opacity:.6}
-  #pdDoneT{display:block;width:100%;text-align:left;padding:12px 16px;font-weight:700;font-size:13px;opacity:.75}
-  #pdClean{margin:4px 14px 10px;font-size:12.5px;padding:8px 12px}
-  #pdAddBar{padding:8px 14px calc(env(safe-area-inset-bottom) + 12px);border-top:1px solid #e2e8f0}
-  html.dark #pdAddBar{border-color:#222}
-  #pdAddBar .row{display:flex;gap:6px;align-items:center}
-  #pdAddBar .rci{flex:1;min-width:0}
-  #pdAddBar select{border:1px solid #cbd5e1;border-radius:10px;padding:9px 6px;font-size:13px;background:transparent;color:inherit}
-  html.dark #pdAddBar select{border-color:#3f3f46;background:#1a1a1a}
-  #pdAddBar .hint{font-size:11px;opacity:.6;margin-top:5px}
+  /* v3.76b: com a barra de baixo ligada, busca e engrenagem saem do topo (já estão embaixo) */
+  body.bb #hdr{display:flex;flex-wrap:wrap;align-items:flex-start}
+  body.bb #hdr>#testBanner,body.bb #hdr>#hlChip,body.bb #hdr>#results{flex:0 0 100%}
+  body.bb #hdr>#hrow1{order:1;flex:none;padding:8px 0 0 12px!important}
+  body.bb #hdr>#tabs{order:2;flex:1 1 0;min-width:0;padding-left:8px!important;padding-top:8px}
+  body.bb #hdr>#hlChip{order:3}
+  body.bb #hdr>#results{order:4}
+  body.bb #hdr .hs,body.bb #hdr #btnMenu,body.bb #btnScanTop{display:none}
+  body.bb.bbs #hdr>#hrow1{flex:0 0 100%;padding:8px 12px 0!important}
+  body.bb.bbs #hdr .hs{display:block}
+  body.bb.bbs #hdr>#tabs{flex:1 1 100%;padding-left:12px!important;padding-top:6px}
+  #botBar .bdot{position:absolute;top:5px;left:calc(50% + 8px);width:10px;height:10px;border-radius:50%;background:#ef4444;border:2px solid #fff}
+  html.dark #botBar .bdot{border-color:#1a1a1a}
+  #botBar .bdot.hidden{display:none}
+  body.bb #stats{display:none!important}
+  #fibraStats{display:none}
+  body.bb #fibraStats{display:block;margin:8px 10px 10px;padding:7px 10px;border-radius:10px;font-size:11.5px;line-height:1.45;background:rgba(15,23,42,.88);color:#fff}
+  html.dark body.bb #fibraStats{background:rgba(255,255,255,.08)}
   #botBar{display:none}
-  body.bb #botBar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:950;height:calc(58px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#fff;border-top:1px solid #e2e8f0;box-shadow:0 -4px 16px rgba(0,0,0,.10)}
+  body.bb #botBar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:950;height:calc(46px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#fff;border-top:1px solid #e2e8f0;box-shadow:0 -4px 16px rgba(0,0,0,.10)}
   html.dark body.bb #botBar{background:#1a1a1a;border-color:#2a2a2a}
-  #botBar button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:700;color:#64748b;position:relative}
+  #botBar button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:10px;font-weight:700;color:#64748b;position:relative}
   #botBar button[hidden]{display:none}
   html.dark #botBar button{color:#a1a1aa}
   #botBar button.on{color:#2563eb}
   html.dark #botBar button.on{color:#60a5fa}
-  #botBar svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  #botBar svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   #botBar .bd{position:absolute;top:3px;left:calc(50% + 7px);background:#ef4444;color:#fff;border-radius:9px;font-size:10px;padding:0 5px;line-height:15px}
   #botBar .bd.hidden{display:none}
-  body.bb #stats,body.bb #btnGps{bottom:calc(env(safe-area-inset-bottom) + 70px)!important}
-  @media(min-width:700px){body.bb #botBar{left:50%;right:auto;width:420px;transform:translateX(-50%);border-radius:16px 16px 0 0;border:1px solid #e2e8f0;border-bottom:0}html.dark body.bb #botBar{border-color:#2a2a2a}body.bb #sheet:not(.closed){bottom:76px!important}}
+  body.bb #btnGps{bottom:calc(env(safe-area-inset-bottom) + 58px)!important}
+  @media(min-width:700px){body.bb #botBar{left:50%;right:auto;width:420px;transform:translateX(-50%);border-radius:16px 16px 0 0;border:1px solid #e2e8f0;border-bottom:0}html.dark body.bb #botBar{border-color:#2a2a2a}body.bb #sheet:not(.closed){bottom:62px!important}}
   #recPanel .rcsum{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;font-size:13.5px;color:#64748b;border-bottom:1px solid #e2e8f0}
   #recPanel .rcsum b{color:#ea580c;font-weight:800}
   html.dark #recPanel .rcsum{color:#a1a1aa;border-color:#222}
@@ -677,6 +654,56 @@
   html.dark #sheetBody .stn,html.dark #sheetBody .ptt{color:#f4f4f5}
   html.dark #sheetBody .stm,html.dark #sheetBody .stf,html.dark #sheetBody .ptt small,html.dark #sheetBody .phint{color:#a1a1aa}
   html.dark #sheetBody .lkc>div{border-color:#2e2e32;background:#0b0b0d}
+
+  /* v3.77d: olho e cidade mais compactos */
+  #fibraPanel{padding:6px 8px 8px!important;border-radius:14px!important}
+  #fibraPanel .fh{font-size:12px!important;padding:0 2px 5px!important;gap:8px!important}
+  #fibraPanel .fh svg{width:15px!important;height:15px!important}
+  #fibraPanel .fx{width:20px!important;height:20px!important;font-size:14px!important}
+  body.ns #fibraPanel .bg2{grid-template-columns:repeat(2,minmax(84px,1fr))!important;gap:5px!important}
+  body.ns #fibraPanel .bub{padding:5px 8px!important;gap:6px!important;border-radius:11px!important}
+  body.ns #fibraPanel .bub i{width:18px!important;height:18px!important}
+  body.ns #fibraPanel .bub i svg{width:16px!important;height:16px!important}
+  body.ns #fibraPanel .bub small{font-size:11px!important}
+  body.ns #fibraPanel .bub.on::after{font-size:11px!important}
+  body:not(.ns) #fibraPanel .bg2{grid-template-columns:repeat(4,44px)!important;gap:4px 6px!important}
+  body:not(.ns) #fibraPanel .bub i{width:32px!important;height:32px!important}
+  body:not(.ns) #fibraPanel .bub i svg{width:18px!important;height:18px!important}
+  body:not(.ns) #fibraPanel .bub small{font-size:9px!important}
+  body.bb #fibraStats{margin:6px 2px 2px!important;padding:5px 8px!important;font-size:10px!important}
+  #cityBtn,body.ns #cityBtn{height:28px!important;font-size:12px!important;gap:5px!important;padding:0 9px 0 8px!important}
+  #cityBtn svg{width:13px!important;height:13px!important}
+  #cityPop{min-width:128px!important;padding:3px!important;border-radius:12px!important}
+  #cityPop button[data-city]:not([data-city="__manage"]){padding:5px 9px!important;font-size:12px!important;gap:6px!important}
+  #cityPop button[data-city]:not([data-city="__manage"]) svg{width:13px!important;height:13px!important}
+  #cityPop [data-city="__manage"]{width:22px!important;height:22px!important}
+
+  /* v3.77e: olho em lista para baixo com bolinhas */
+  #fibraPanel .bg2,body.ns #fibraPanel .bg2,body:not(.ns) #fibraPanel .bg2{grid-template-columns:1fr!important;gap:4px!important;justify-content:stretch!important;padding:0 2px!important}
+  #fibraPanel .bub,body.ns #fibraPanel .bub{flex-direction:row!important;justify-content:flex-start!important;gap:9px!important;padding:0!important;border:0!important;background:none!important;border-radius:0!important;width:100%}
+  #fibraPanel .bub i,body.ns #fibraPanel .bub i,body:not(.ns) #fibraPanel .bub i{width:30px!important;height:30px!important;flex:none}
+  body.ns #fibraPanel .bub i{background:#eef2f7!important;border:1.5px solid #d5dce6!important}
+  html.dark body.ns #fibraPanel .bub i{background:#1a1a1a!important;border:1.5px solid #2f2f33!important}
+  body.ns #fibraPanel .bub.on i{background:color-mix(in srgb,var(--ac,#0056b3) 10%,#fff)!important;border:2px solid var(--ac,#0056b3)!important}
+  html.dark body.ns #fibraPanel .bub.on i{background:color-mix(in srgb,var(--ac,#2f8fe8) 20%,#1a1a1a)!important;border:2px solid var(--ac,#2f8fe8)!important}
+  #fibraPanel .bub i svg,body.ns #fibraPanel .bub i svg,body:not(.ns) #fibraPanel .bub i svg{width:17px!important;height:17px!important}
+  #fibraPanel .bub small,body.ns #fibraPanel .bub small,body:not(.ns) #fibraPanel .bub small{font-size:12px!important;font-weight:700!important;color:#475569!important}
+  html.dark #fibraPanel .bub small,html.dark body.ns #fibraPanel .bub small{color:#9ca3af!important}
+  #fibraPanel .bub.on small,body.ns #fibraPanel .bub.on small,body:not(.ns) #fibraPanel .bub.on small{color:var(--ac,#0056b3)!important}
+  html.dark #fibraPanel .bub.on small,html.dark body.ns #fibraPanel .bub.on small,html.dark body:not(.ns) #fibraPanel .bub.on small{color:var(--ac,#2f8fe8)!important}
+  body.ns #fibraPanel .bub.on::after{margin-left:auto;padding-right:4px}
+  #fibraPanel{min-width:150px}
+
+  /* v3.77f: so bolinhas pequenas com nome pequeno */
+  #fibraPanel .fh{display:none!important}
+  #fibraPanel,body.ns #fibraPanel{padding:5px 8px 5px 5px!important;min-width:0!important;border-radius:14px!important}
+  #fibraPanel .bg2,body.ns #fibraPanel .bg2,body:not(.ns) #fibraPanel .bg2{gap:3px!important;padding:0!important}
+  #fibraPanel .bub,body.ns #fibraPanel .bub{gap:6px!important}
+  #fibraPanel .bub i,body.ns #fibraPanel .bub i,body:not(.ns) #fibraPanel .bub i{width:26px!important;height:26px!important}
+  #fibraPanel .bub i svg,body.ns #fibraPanel .bub i svg,body:not(.ns) #fibraPanel .bub i svg{width:14px!important;height:14px!important}
+  #fibraPanel .bub small,body.ns #fibraPanel .bub small,body:not(.ns) #fibraPanel .bub small{font-size:10.5px!important}
+  body.ns #fibraPanel .bub.on::after{display:none!important}
+  body.bb:not(.bbs) #hdr>#tabs #cityBtn{margin-top:6px}
 </style>
 
 <style id="v347">
@@ -731,7 +758,7 @@
 <!-- Cabeçalho -->
 <div id="hdr" class="fixed top-0 inset-x-0 z-[1000] text-white shadow-lg" style="padding-top:env(safe-area-inset-top)">
   <div id="testBanner" class="hidden bg-orange-500 text-white text-xs font-bold text-center py-1 px-2">🧪 VERSÃO DE TESTE — usa uma cópia dos dados (os dados reais não mudam)</div>
-  <div class="flex items-center gap-2 px-3 pt-2">
+  <div id="hrow1" class="flex items-center gap-2 px-3 pt-2">
     <button id="btnInfo" title="O que mostrar no mapa" aria-label="O que mostrar no mapa" class="hb"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
     <div class="hs"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="search" type="search" placeholder="Buscar rua, caixa (Q3), cliente, PON 8, CARD 2…" class="w-full text-sm placeholder-slate-400 focus:outline-none focus:border-sky-500 border"></div>
     <button id="btnMenu" title="Configurações" aria-label="Configurações" class="hb"><i id="recDot" class="hidden"></i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
@@ -746,7 +773,7 @@
 <div id="map"></div>
 
 <!-- Estatísticas -->
-<nav id="botBar" aria-label="Atalhos"><button type="button" data-bb="map" class="on"><svg viewBox="0 0 24 24"><path d="M14.1 4.5 9 3 3 5v16l6-2 5.1 1.5L21 19V3z"/><path d="M9 3v16"/><path d="M15 5v16"/></svg><span>Mapa</span></button><button type="button" data-bb="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Buscar</span></button><button type="button" data-bb="pend" hidden><svg viewBox="0 0 24 24"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg><span>Pendências</span><i id="bbBd" class="bd hidden"></i></button><button type="button" data-bb="more"><svg viewBox="0 0 24 24"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg><span>Mais</span></button></nav>
+<nav id="botBar" aria-label="Atalhos"><button type="button" data-bb="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Buscar</span></button><button type="button" data-bb="rec" hidden><svg viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><span>Recolhidos</span><i id="bbBd" class="bd hidden"></i></button><button type="button" data-bb="qr"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg><span>Ler QR</span></button><button type="button" data-bb="more"><svg viewBox="0 0 24 24"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg><span>Mais</span></button></nav>
 <div id="stats" class="fixed left-2 z-[900] bg-slate-900/90 text-white text-xs rounded-lg px-3 py-1.5 shadow" style="bottom:calc(env(safe-area-inset-bottom) + 12px)"></div>
 
 <!-- Barra do modo edição -->
@@ -782,10 +809,8 @@
 </div>
 <div id="recModal" class="hidden fixed inset-0 z-[1300] flex justify-center">
   <div id="recPanel">
-    <div class="flex items-center gap-2 px-3 py-2 border-b border-slate-200" style="padding-top:calc(env(safe-area-inset-top) + 8px)"><button id="recClose" type="button" class="text-2xl px-2 leading-none" aria-label="Fechar">✕</button><b id="recTtl" class="flex-1 min-w-0 truncate">📦 Recolhidos</b><button id="recGear" type="button" class="hidden" aria-label="Opções de marcar" title="Opções de marcar">⚙</button><button id="recBack" type="button" class="volta">‹ Voltar</button></div>
-    <div id="recTabs" class="rctabs"><button type="button" data-rt="rec" class="on">Recolhidos</button><button type="button" data-rt="pend">Pendências<span id="pdBd" class="bd hidden"></span></button></div>
+    <div class="flex items-center gap-2 px-3 py-2 border-b border-slate-200" style="padding-top:calc(env(safe-area-inset-top) + 8px)"><button id="recClose" type="button" class="text-2xl px-2 leading-none" aria-label="Fechar">✕</button><b class="flex-1 min-w-0 truncate">📦 Recolhidos</b><button id="recGear" type="button" class="hidden" aria-label="Opções de marcar" title="Opções de marcar">⚙</button><button id="recBack" type="button" class="volta">‹ Voltar</button></div>
     <div id="recCnt" class="rcsum"></div><div id="recList" class="flex-1 overflow-y-auto px-3 py-2 space-y-2"></div>
-    <div id="pdWrap"><div id="pdCnt" class="rcsum"></div><div id="pdChips" class="pdchips"></div><div id="pdList"></div><div id="pdAddBar"><div class="row"><input id="pdTx" type="text" maxlength="100" class="rci" placeholder="Ex.: Q4 porta 3 com defeito" autocomplete="off" enterkeyhint="done"><select id="pdTag"><option value="visita">Visita</option><option value="defeito">Defeito</option><option value="outro">Outro</option></select><button id="pdAdd" type="button" class="scbig" style="width:auto;padding:9px 14px;font-size:20px;line-height:1" aria-label="Adicionar">＋</button></div><div class="hint" id="pdHint">Escreva só o código da caixa e o que fazer. Não coloque telefone nem endereço de cliente.</div></div></div>
     <div id="recAddBar" class="hidden px-3 pt-2"><button id="recAdd" type="button" class="scbig" style="width:100%;font-size:15px">＋ Adicionar</button></div>
     <div id="recFoot" class="hidden px-3 py-2 border-t border-slate-200 flex gap-2" style="padding-bottom:calc(env(safe-area-inset-bottom) + 8px)"><button id="recResendAll" type="button" class="scb flex-1" style="font-size:12.5px">↻ Reenviar pendentes</button><button id="recClean" type="button" class="scb flex-1" style="font-size:12.5px">🧹 Limpar lista</button></div>
   </div>
@@ -1005,6 +1030,7 @@
     <button data-f="cto" class="bub" id="bbCto"><i><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="14" rx="3.5"/><path d="M4 8.5h16"/><path d="M9 17v4M15 17v4"/></svg></i><small>Caixas</small></button>
     <button data-f="ceo" class="bub" id="bbCeo"><i><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="13" rx="3.5"/><path d="M4 8.5h16"/><path d="M7.5 16v3.5M11 16v3.5M14.5 16v3.5M18 16v3.5"/></svg></i><small>CEO</small></button>
   </div>
+  <div id="fibraStats"></div>
 </div>
 
 <!-- Adicionar pessoa -->
@@ -1122,12 +1148,6 @@
       <li>Com a nuvem ligada, as fotos aparecem nos outros aparelhos também. Se a nuvem não aceitar, a foto fica só no aparelho e o app avisa.</li>
     </ul></details>
     <div class="pt-2 text-[11px] font-extrabold uppercase tracking-wide text-slate-500">Outros</div>
-    <details class="rounded-lg border border-slate-200 px-3 py-2"><summary class="font-bold text-slate-800 cursor-pointer">📋 Pendências (junto com os Recolhidos)</summary><ul class="list-disc pl-5 space-y-1 mt-2">
-      <li>Em <b>Configurações → Recolhidos</b> há duas abas: <b>Recolhidos</b> (como sempre) e <b>Pendências</b>, com o número de itens para fazer.</li>
-      <li><b>Aparecem sozinhas:</b> caixas marcadas com ⚠ Atenção, clientes com sinal fraco (-75 dBm ou pior) nos APs do armário e Recolhidos com "Esperar até" que venceu. Elas somem quando o problema é resolvido. Toque numa para abrir a caixa ou o cliente.</li>
-      <li><b>Você escreve:</b> no campo de baixo, digite o código da caixa e o que fazer (ex.: "Q4 porta 3 com defeito"), escolha Visita, Defeito ou Outro e toque em <b>＋</b>. Toque no círculo para marcar como feita; <b>✕</b> apaga (com DESFAZER). <b>Não escreva telefone nem endereço de cliente.</b></li>
-      <li>Contas só para visualizar enxergam a lista, mas não adicionam nem marcam.</li>
-    </ul></details>
     <details class="rounded-lg border border-slate-200 px-3 py-2"><summary class="font-bold text-slate-800 cursor-pointer">📷 Leitor (QR Code e contrato)</summary><ul class="list-disc pl-5 space-y-1 mt-2">
       <li>O Leitor abre <b>alto</b>, por baixo do mapa. Toque ou puxe o <b>tracinho</b> em cima para abaixar a janela; puxe de novo para cima para ela voltar a ficar alta. Puxar para baixo na janela baixa fecha.</li>
       <li><b>Ler código:</b> aponte a câmera para o QR Code ou código de barras. Se não ler logo, a câmera <b>aproxima sozinha</b> (1 volta só). Para controlar na mão, use o <b>zoom em pé</b> do lado direito da câmera: arraste a bolinha para cima para aproximar. Mexer no zoom desliga o automático. A lanterna e a foto da galeria ficam embaixo.</li>
@@ -1142,7 +1162,7 @@
       <li>Depois de uma atualização do app, abra uma vez com internet para ele guardar a versão nova.</li>
     </ul></details>
     <details class="rounded-lg border border-slate-200 px-3 py-2"><summary class="font-bold text-slate-800 cursor-pointer">⚙ Configurações</summary><ul class="list-disc pl-5 space-y-1 mt-2">
-      <li><b>⚙ Configurações → Personalizar:</b> cada item abre a sua própria tela. <b>Cor da barra de cima</b> (no tema escuro ela fica preta; aqui também ficam o <b>Estilo da tela inicial</b>: Clássico ou Novo, e a <b>Barra de baixo</b> opcional com Mapa, Buscar, Pendências e Mais; toque em Salvar para aplicar) · <b>Vagas ocupadas</b> · <b>Cores das caixas no mapa</b> (Disponível, Lotada e Atenção) · <b>Cores das CEOs no mapa</b> (normal, quase cheia e lotada; a borda continua com a cor da fibra) · <b>Cidades</b> (nome, <b>➕ Adicionar cidade</b> com o mapa já na cidade nova, 📍 muda o lugar e a lixeira apaga se não tiver caixas nem cabos). As cores valem só neste aparelho.</li>
+      <li><b>⚙ Configurações → Personalizar:</b> cada item abre a sua própria tela. <b>Cor da barra de cima</b> (no tema escuro ela fica preta; aqui também ficam o <b>Estilo da tela inicial</b>: Clássico ou Novo, e a <b>Barra de baixo</b> opcional com Buscar, Recolhidos, Ler QR e Mais; toque em Salvar para aplicar) · <b>Vagas ocupadas</b> · <b>Cores das caixas no mapa</b> (Disponível, Lotada e Atenção) · <b>Cores das CEOs no mapa</b> (normal, quase cheia e lotada; a borda continua com a cor da fibra) · <b>Cidades</b> (nome, <b>➕ Adicionar cidade</b> com o mapa já na cidade nova, 📍 muda o lugar e a lixeira apaga se não tiver caixas nem cabos). As cores valem só neste aparelho.</li>
       <li><b>Vagas ocupadas (dentro das caixas):</b> na tela <b>Vagas ocupadas</b>, escolha a cor do fundo e a cor do nome das portas ocupadas. A prévia mostra como fica. A primeira bolinha de cada linha volta ao padrão. A cor da barra e a das vagas valem só no aparelho em que você escolheu; as chaves de ver caixas, CEOs e fibra e o tema escuro também.</li>
       <li><b>⚡ Ir para o Speedtest</b> (em Ferramentas) abre o aplicativo Speedtest do celular; se ele não estiver instalado, abre o site speedtest.net. A janela de Configurações abre alta: toque ou puxe o tracinho para abaixar.</li>
       <li><b>Exportar backup</b> baixa uma cópia de segurança. <b>Importar backup</b> devolve uma cópia.</li>
@@ -1322,7 +1342,7 @@ function rebuildRegions(){            // nomes das cidades: padrão + renomeadas
   Object.keys(REGION_DEF).forEach(k=>{ REGIONS[k]=(state.cityNames&&state.cityNames[k])||REGION_DEF[k]; });
   (state.cityExtra||[]).forEach(c=>{ REGIONS[c.id]=c.name; });
 }
-const APP_VERSION = "3.76";
+const APP_VERSION = "3.77";
 /* Estilo da tela inicial: Clássico (padrão) ou Novo. Só muda o visual; fica salvo só neste aparelho. */
 var NS=1; try{ NS=(JSON.parse(localStorage.getItem("ftth_look")||"{}").ns==="0")?0:1; }catch(e){}   /* estilo Novo é o padrão; "0" = Clássico */
 try{ document.body.classList.toggle("ns",!!NS); }catch(e){}
@@ -1385,7 +1405,7 @@ let state = jget(KEY_STATE, null);
 function fixState(){
   if(!state||typeof state!=="object") state={};
   ["clients","full","warn","names","notes","links","sn","so","pos","plan","vlan","vlanNames","cityNames","ceoOf","hist","ceoCap","ceoDesc","qcol","sdel","ceoCol","rur","arm","pcol"].forEach(k=>{ if(!state[k]||typeof state[k]!=="object"||Array.isArray(state[k])) state[k]={}; });
-  ["custom","cst","cityExtra","rp","pend"].forEach(k=>{ if(!Array.isArray(state[k])) state[k]=[]; });
+  ["custom","cst","cityExtra","rp"].forEach(k=>{ if(!Array.isArray(state[k])) state[k]=[]; });
   rebuildRegions();
   if(!Array.isArray(state.vlanList)) state.vlanList=["205","206"];
   Object.values(state.vlan).forEach(v=>{ if(v && !state.vlanList.includes(v)) state.vlanList.push(v); });   // caixas criadas / ruas criadas
@@ -1747,8 +1767,9 @@ function updateStats(){
   const st = vis.map(status), full=st.filter(s=>s==="full").length, warn=st.filter(s=>s==="warn").length;
   const total = vis.reduce((s,i)=>s+clientsOf(i.id).length,0);
   const rur = items.filter(i=>i.type==="rural" && i.region===region).length;
-  document.getElementById("stats").innerHTML =
+  const _sh =
     `<b>${vis.length}</b> caixas · <span class="font-bold" style="color:var(--c-full,#f87171)">${full} lotadas</span> · <span class="font-bold" style="color:var(--c-warn,#fbbf24)">${warn} atenção</span> · <span class="font-bold" style="color:var(--c-ok,#34d399)">${vis.length-full-warn} livres</span> · ${total} clientes${rur?" (fibra)":""}${rur?` · <span class="font-bold" style="color:#38bdf8">📶 ${rur} cliente${rur===1?"":"s"} rádio</span>`:""}${plan.length?` · <span class="text-violet-300 font-bold">${plan.length} planejada${plan.length>1?"s":""}</span>`:""}`;
+  document.getElementById("stats").innerHTML=_sh; { const fs=document.getElementById("fibraStats"); if(fs) fs.innerHTML=_sh; }
 }
 
 /* ======================= ABAS ======================= */
@@ -3167,7 +3188,7 @@ function accentOf(){
   }
   return c;
 }
-function applyBb(){ document.body.classList.toggle("bb",look.bb==="1"); }
+function applyBb(){ document.body.classList.toggle("bb",look.bb==="1"); if(look.bb!=="1") document.body.classList.remove("bbs"); }
 function applyNs(){ const n=look.ns==="0"?0:1; document.body.classList.toggle("ns",!!n); if(n!==NS){ NS=n; try{ render(); }catch(e){} } }
 function applyHdr(){
   document.body.classList.toggle("ns",look.ns!=="0"); applyBb();
@@ -3190,7 +3211,7 @@ function drawPer(){
     <p class="text-xs opacity-70 mt-1"><b>Clássico</b> é como sempre foi. <b>Novo</b> deixa a tela inicial mais leve: barra de cima flutuante, etiquetas das caixas com selo, painel do olho 👁 e a faixa de números embaixo. As informações e os botões são os mesmos.</p></div>
     <div class="mt-4 pt-3 border-t border-slate-200"><div class="text-sm font-bold mb-1">Barra de baixo</div>
     <div class="flex gap-2"><button type="button" data-bbs="0" class="cchip flex-1 ${selBb==="0"?"on":""}">Desligada · padrão</button><button type="button" data-bbs="1" class="cchip flex-1 ${selBb==="1"?"on":""}">Ligada</button></div>
-    <p class="text-xs opacity-70 mt-1">Ligada, aparecem 4 atalhos embaixo do mapa: <b>Mapa, Buscar, Pendências e Mais</b> (as Configurações). Desligada, tudo fica como sempre foi.</p></div>
+    <p class="text-xs opacity-70 mt-1">Ligada, aparecem 4 atalhos embaixo do mapa: <b>Buscar, Recolhidos, Ler QR e Mais</b> (as Configurações), e a busca, a engrenagem e o QR saem do topo. Desligada, tudo fica como sempre foi.</p></div>
     <div class="mt-4"><button type="button" data-nssave="1" class="w-full rounded-xl py-2.5 font-bold text-sm ${anyChg?"bg-emerald-600 text-white":"bg-slate-200 text-slate-400"}" ${anyChg?"":"disabled"}>${anyChg?"💾 Salvar":"✔ Tudo salvo"}</button>
     ${anyChg?'<p class="text-xs mt-1" style="color:#b45309">Você mudou uma opção: toque em <b>Salvar</b> para aplicar.</p>':""}
     <p class="text-xs opacity-70 mt-1"><b>Vale só neste aparelho.</b></p></div></div>`;
@@ -3298,6 +3319,7 @@ function openFibraPanel(open){
   fibraPanel.classList.toggle("hidden",!open);
   const bi=document.getElementById("btnInfo"); if(bi) bi.classList.toggle("on",!!open);
 }
+document.addEventListener("click",e=>{ if(fibraPanel.classList.contains("hidden")) return; if(e.target.closest("#fibraPanel")||e.target.closest("#btnInfo")) return; openFibraPanel(false); },true);
 fibraPanel.addEventListener("click",e=>{
   const b=e.target.closest("[data-f]"); if(!b) return; const f=b.dataset.f;
   if(f==="close") return openFibraPanel(false);
@@ -3562,7 +3584,7 @@ function cloudPushNet(){
   fbDb.collection("rede").doc(DOC_NET).set({data:JSON.stringify(net), updatedAt:firebase.firestore.FieldValue.serverTimestamp(), by:cloudUser.email})
     .catch(()=>alert("Não foi possível enviar a nova rede para a nuvem (arquivo grande demais ou sem conexão)."));
 }
-function refreshAll(){ try{ if(typeof pdBadge==="function"){ pdBadge(); if(recModal&&!recModal.classList.contains("hidden")&&pdPanel.classList.contains("pdon")) pdDraw(); } }catch(e){} syncLook(); rebuild(); computeStreets(); computeLinks(); render(); if(currentId && !byId[currentId]) closeSheet(); else if(currentId && !draftDirty){ takeBase(); drawSheet(); } }
+function refreshAll(){ syncLook(); rebuild(); computeStreets(); computeLinks(); render(); if(currentId && !byId[currentId]) closeSheet(); else if(currentId && !draftDirty){ takeBase(); drawSheet(); } }
 function seedFromReal(){
   const r=fbDb.collection("rede");
   r.doc("state").get().then(sn=>{ if(sn.exists) r.doc("state_teste").set(sn.data()); else { dirty=true; doPush(); } });
@@ -4497,9 +4519,8 @@ function recSeen(){ try{ return +localStorage.getItem(recSeenKey())||0; }catch(e
 function recUnseen(){ const s=recSeen(), me=myEmail(); return recItems.filter(x=>recEv(x)>s&&recEvBy(x)!==me).length; }
 function recBadge(){
   const ok=canRec(), n=ok?recUnseen():0, dot=document.getElementById("recDot"), bd=document.getElementById("recBadge"), bt=document.getElementById("btnRec");
-  if(bt) bt.hidden=!ok; if(dot) dot.classList.toggle("hidden",!n);
+  if(bt) bt.hidden=!ok; if(dot) dot.classList.toggle("hidden",!n); try{ const rb=document.querySelector('#botBar [data-bb="rec"]'); if(rb) rb.hidden=!ok; const bb=document.getElementById("bbBd"); if(bb){ bb.classList.toggle("hidden",!n); bb.textContent=n>99?"99+":n; } }catch(e){}
   if(bd){ bd.classList.toggle("hidden",!n); bd.textContent=n+(n>1?" novos":" novo"); }
-  try{ const pb=document.querySelector('#botBar [data-bb="pend"]'); if(pb) pb.hidden=!ok; pdBadge(); }catch(e){}
 }
 function recMarkSeen(){ try{ localStorage.setItem(recSeenKey(),String(Date.now())); }catch(e){} recBadge(); }
 function recSync(){
@@ -4610,89 +4631,22 @@ function recUndoShow(msg,fn){
   clearTimeout(recUnT); recUnT=setTimeout(()=>el.classList.add("hidden"),4000);
   document.getElementById("recUndoBtn").onclick=()=>{ clearTimeout(recUnT); el.classList.add("hidden"); fn(); };
 }
-function openRec(tab){ if(!canRec()) return; menu.classList.add("hidden"); closeSheet(); recModal.classList.remove("hidden"); recMarkSeen(); recDraw(); pdSet(tab==="pend"); }
+function openRec(){ if(!canRec()) return; menu.classList.add("hidden"); closeSheet(); recModal.classList.remove("hidden"); recMarkSeen(); recDraw(); }
 function closeRec(){ recModal.classList.add("hidden"); recAddModal.classList.add("hidden"); recEditModal.classList.add("hidden"); recMarkSeen(); }
-document.getElementById("btnRec").onclick=()=>openRec();
+document.getElementById("btnRec").onclick=openRec;
 
-/* ======================= PENDÊNCIAS (aba ao lado dos Recolhidos) ======================= */
-/* Automáticas: caixas com ⚠ Atenção, clientes com sinal fraco no AP, Recolhidos "esperar" vencidos. Manuais: ficam em state.pend (só código da caixa e uma frase; nada de telefone/endereço). */
-const pdPanel=document.getElementById("recPanel");
-let pdFilter="all", pdShowDone=false;
-const PD_TAGS={visita:["Visita","#d97706"],defeito:["Defeito","#dc2626"],outro:["Outro","#64748b"],atencao:["Atenção","#d97706"],sinal:["Sinal fraco","#dc2626"],recolher:["Recolher","#2563eb"]};
-const pdMine=()=>Array.isArray(state.pend)?state.pend:(state.pend=[]);
-function pdAuto(){
-  const out=[], today=recToday();
-  try{ items.forEach(it=>{ if(it.type==="cto"&&status(it)==="warn") out.push({k:"a",id:"w:"+it.id,tag:"atencao",title:nameOf(it),msg:"Atenção marcada na caixa",go:"box:"+it.id}); }); }catch(e){}
-  try{ Object.keys(state.arm||{}).forEach(id=>{ const a=state.arm[id]; if(!a) return; const tws=Array.isArray(a.towers)?a.towers:[{aps:a.aps||[]}];
-    tws.forEach((t,ti)=>(t.aps||[]).forEach((ap,ai)=>(Array.isArray(ap.cl)?ap.cl:[]).forEach((c,ci)=>{ if(sigWeak(c.s)) out.push({k:"a",id:"s:"+id+":"+ti+":"+ai+":"+ci,tag:"sinal",title:c.n||"Cliente",msg:c.s+" dBm · "+(ap.n||"AP"),go:"box:"+id}); }))); }); }catch(e){}
-  try{ recItems.forEach(x=>{ if(x.status==="esperar"&&x.until&&x.until<=today) out.push({k:"a",id:"r:"+x.id,tag:"recolher",title:x.nome||"Cliente",msg:"Esperar até "+recDay(x.until)+(x.until<today?" (venceu)":" (vence hoje)"),go:"rec:"+x.id}); }); }catch(e){}
-  return out;
-}
-function pdAll(){
-  const man=pdMine().slice().sort((a,b)=>(b.t||0)-(a.t||0)).map(p=>({k:"m",id:p.id,tag:PD_TAGS[p.tag]?p.tag:"outro",title:String(p.txt||""),msg:"",by:p.by,t:p.t,done:p.done||0}));
-  return man.concat(pdAuto().map(x=>Object.assign({done:0},x)));
-}
-function pdBadge(){
-  let n=0; try{ n=pdAll().filter(x=>!x.done).length; }catch(e){}
-  [document.getElementById("pdBd"),document.getElementById("bbBd")].forEach(el=>{ if(!el) return; el.classList.toggle("hidden",!n); el.textContent=n>99?"99+":n; });
-}
-function pdCard(x){
-  const tg=PD_TAGS[x.tag]||PD_TAGS.outro, can=x.k==="m"&&!RO;
-  const who=x.k==="a"?"automático":(x.by?esc(nameFromEmail(x.by))+" · ":"")+esc(recDt(x.t));
-  return `<div class="pdc${x.done?" dn":""}" data-pd="${esc(x.id)}"${x.go?` data-go="${esc(x.go)}"`:""} style="--pf:${tg[1]}">`
-    +(x.k==="m"?`<button type="button" class="pdk${x.done?" on":""}" data-pdok="${esc(x.id)}"${can?"":" disabled"} aria-label="${x.done?"Reabrir":"Concluir"}"></button>`:`<span class="pdk auto"></span>`)
-    +`<div class="pdb"><b>${esc(x.title)}</b>${x.msg?`<span>${esc(x.msg)}</span>`:""}<div class="pdm"><i class="pdt">${tg[0]}</i><small>${who}</small></div></div>`
-    +(can?`<button type="button" class="pdx" data-pdx="${esc(x.id)}" aria-label="Apagar">✕</button>`:(x.go?`<span class="pdg">›</span>`:""))+`</div>`;
-}
-function pdDraw(){
-  const all=pdAll(), open=all.filter(x=>!x.done), done=all.filter(x=>x.done);
-  const tags=[]; open.forEach(x=>{ if(!tags.includes(x.tag)) tags.push(x.tag); });
-  if(pdFilter!=="all"&&!tags.includes(pdFilter)) pdFilter="all";
-  const vis=open.filter(x=>pdFilter==="all"||x.tag===pdFilter);
-  document.getElementById("pdCnt").innerHTML=`<span>${open.length} para fazer</span>${done.length?`<span>${done.length} feita${done.length===1?"":"s"}</span>`:""}`;
-  document.getElementById("pdChips").innerHTML=tags.length>1?[["all","Todas"]].concat(tags.map(t=>[t,PD_TAGS[t][0]])).map(c=>`<button type="button" data-pdf="${c[0]}" class="${pdFilter===c[0]?"on":""}">${c[1]}</button>`).join(""):"";
-  let h=vis.length?vis.map(pdCard).join(""):`<div class="text-center text-sm opacity-60 py-10">${open.length?"Nada nesta categoria.":"Nenhuma pendência. Tudo em dia! ✔"}</div>`;
-  if(done.length){ h+=`<button type="button" id="pdDoneT">${pdShowDone?"▾":"▸"} Feitas (${done.length})</button>`+(pdShowDone?done.map(pdCard).join("")+(RO?"":`<button type="button" id="pdClean" class="scb">🧹 Limpar feitas</button>`):""); }
-  const L=document.getElementById("pdList"); L.innerHTML=h;
-  document.getElementById("pdAddBar").style.display=RO?"none":"";
-  pdBadge();
-}
-function pdSet(on){
-  pdPanel.classList.toggle("pdon",!!on);
-  document.querySelectorAll("#recTabs button").forEach(b=>b.classList.toggle("on",(b.dataset.rt==="pend")===!!on));
-  document.getElementById("recTtl").textContent=on?"📋 Pendências":"📦 Recolhidos";
-  if(on) pdDraw(); else recChrome();
-}
-function pdGo(g){
-  const i=g.indexOf(":"), t=g.slice(0,i), id=g.slice(i+1);
-  if(t==="rec"){ pdSet(false); recOpenId=id; recDraw(); setTimeout(()=>{ const el=recList.querySelector(`.rc[data-id="${id}"]`); if(el) el.scrollIntoView({block:"center"}); },60); return; }
-  const it=byId[id]; if(!it) return;
-  closeRec(); try{ map.setView([it.lat,it.lng],Math.max(map.getZoom(),18)); }catch(e){} openSheet(id);
-}
-function pdAddNow(){
-  if(RO) return; const tx=document.getElementById("pdTx"), v=tx.value.trim(); if(!v){ tx.focus(); return; }
-  pdMine().push({id:"p"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),t:Date.now(),txt:v.slice(0,100),tag:document.getElementById("pdTag").value,by:myEmail(),done:0});
-  save(); tx.value=""; pdFilter="all"; pdDraw();
-}
-document.getElementById("recTabs").addEventListener("click",e=>{ const b=e.target.closest("button[data-rt]"); if(b) pdSet(b.dataset.rt==="pend"); });
-document.getElementById("pdWrap").addEventListener("click",e=>{
-  if(e.target.closest("#pdAdd")){ pdAddNow(); return; }
-  const f=e.target.closest("[data-pdf]"); if(f){ pdFilter=f.dataset.pdf; pdDraw(); return; }
-  const ok=e.target.closest("[data-pdok]"); if(ok){ if(RO) return; const p=pdMine().find(y=>y.id===ok.dataset.pdok); if(!p) return; p.done=p.done?0:Date.now(); save(); pdDraw(); return; }
-  const dx=e.target.closest("[data-pdx]"); if(dx){ if(RO) return; const arr=pdMine(), i=arr.findIndex(y=>y.id===dx.dataset.pdx); if(i<0) return; const rm=arr.splice(i,1)[0]; save(); pdDraw();
-    recUndoShow("Pendência apagada",()=>{ const a2=pdMine(); a2.splice(Math.min(i,a2.length),0,rm); save(); pdDraw(); }); return; }
-  if(e.target.closest("#pdDoneT")){ pdShowDone=!pdShowDone; pdDraw(); return; }
-  if(e.target.closest("#pdClean")){ if(RO) return; const arr=pdMine(), gone=arr.filter(y=>y.done); if(!gone.length) return; state.pend=arr.filter(y=>!y.done); save(); pdDraw();
-    recUndoShow("Feitas apagadas",()=>{ state.pend=pdMine().concat(gone); save(); pdDraw(); }); return; }
-  const go=e.target.closest("[data-go]"); if(go) pdGo(go.dataset.go);
-});
-document.getElementById("pdTx").addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); pdAddNow(); } });
+function bbSearchOff(force){ const q=document.getElementById("search"); if(!document.body.classList.contains("bbs")) return;
+  if(force){ q.value=""; q.dispatchEvent(new Event("input")); q.blur(); document.body.classList.remove("bbs"); return; }
+  if(document.activeElement!==q && !q.value.trim()) document.body.classList.remove("bbs"); }
+document.getElementById("search").addEventListener("blur",()=>setTimeout(()=>bbSearchOff(false),250));
+try{ new MutationObserver(()=>setTimeout(()=>bbSearchOff(false),250)).observe(document.getElementById("results"),{attributes:true,attributeFilter:["class"]}); }catch(e){}
+document.getElementById("search").addEventListener("keydown",e=>{ if(e.key==="Escape") bbSearchOff(true); });
 document.getElementById("botBar").addEventListener("click",e=>{
   const b=e.target.closest("button[data-bb]"); if(!b) return; const k=b.dataset.bb;
-  if(k==="map"){ closeSheet(); menu.classList.add("hidden"); if(!recModal.classList.contains("hidden")) closeRec(); return; }
-  if(k==="search"){ closeSheet(); const q=document.getElementById("search"); q.focus(); try{ q.select(); }catch(_){} return; }
-  if(k==="pend"){ openRec("pend"); return; }
-  if(k==="more"){ document.getElementById("btnMenu").click(); }
+  if(k==="search"){ if(document.body.classList.contains("bbs")){ bbSearchOff(true); return; } closeSheet(); document.body.classList.add("bbs"); const q=document.getElementById("search"); q.focus(); try{ q.select(); }catch(_){} return; }
+  if(k==="rec"){ bbSearchOff(true); openRec(); return; }
+  if(k==="qr"){ bbSearchOff(true); document.getElementById("btnScanTop").click(); return; }
+  if(k==="more"){ bbSearchOff(true); document.getElementById("btnMenu").click(); }
 });
 
 document.getElementById("recClose").onclick=closeRec;
